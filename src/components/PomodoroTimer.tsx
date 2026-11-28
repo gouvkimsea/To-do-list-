@@ -218,11 +218,11 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
       data-testid={`${primaryTestIdPrefix}-timer`}
       data-pomodoro-status={state.status}
       data-pomodoro-mode={state.mode}
-      className={`relative inline-flex flex-wrap items-center gap-1.5 sm:gap-2 bg-[#FAF7F2] border border-[#E2D9CC] rounded-full shadow-2xs transition-all overflow-hidden ${
+      className={`relative inline-flex flex-wrap items-center gap-1.5 sm:gap-2 bg-[#FAF7F2] dark:bg-[#1E1B18] border border-[#E2D9CC] dark:border-[#38332E] rounded-full shadow-2xs transition-all overflow-hidden ${
         compact ? 'px-2 py-0.5' : 'px-2.5 sm:px-3 py-1'
       } ${
         isRunning
-          ? 'ring-1 ring-[#C26D43]/45 border-[#D8B49E]'
+          ? 'ring-1 ring-[#C26D43]/45 border-[#D8B49E] dark:border-[#7A4B30]'
           : ''
       }`}
     >
@@ -263,7 +263,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           ) : (
             <Timer
               className={`w-3 h-3 ${
-                isRunning ? 'text-[#C26D43]' : 'text-[#7A6E63]'
+                isRunning ? 'text-[#C26D43]' : 'text-[#7A6E63] dark:text-[#A8A199]'
               }`}
             />
           )}
@@ -272,7 +272,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
 
       {/* Mode Switcher (25m Focus / 5m Break) */}
       <div
-        className="inline-flex items-center bg-[#EFECE6] p-0.5 rounded-full border border-[#E4DDD3]"
+        className="inline-flex items-center bg-[#EFECE6] dark:bg-[#28231E] p-0.5 rounded-full border border-[#E4DDD3] dark:border-[#38332E]"
         role="group"
         aria-label="Focus timer mode"
       >
@@ -284,8 +284,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           title="25-minute Focus work block"
           className={`px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap touch-manipulation ${
             !isBreak
-              ? 'bg-white text-[#2F2B28] shadow-2xs'
-              : 'text-[#7A7269] hover:text-[#2F2B28]'
+              ? 'bg-white dark:bg-[#1E1B18] text-[#2F2B28] dark:text-[#EDE8E1] shadow-2xs'
+              : 'text-[#7A7269] dark:text-[#9A9187] hover:text-[#2F2B28] dark:hover:text-[#EDE8E1]'
           }`}
         >
           25m Focus
@@ -298,8 +298,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           title="5-minute short break"
           className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap touch-manipulation ${
             isBreak
-              ? 'bg-white text-[#2F2B28] shadow-2xs'
-              : 'text-[#7A7269] hover:text-[#2F2B28]'
+              ? 'bg-white dark:bg-[#1E1B18] text-[#2F2B28] dark:text-[#EDE8E1] shadow-2xs'
+              : 'text-[#7A7269] dark:text-[#9A9187] hover:text-[#2F2B28] dark:hover:text-[#EDE8E1]'
           }`}
         >
           5m Break
@@ -314,10 +314,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             compact ? 'text-xs' : 'text-xs sm:text-[13px]'
           } ${
             isRunning
-              ? 'text-[#C26D43]'
+              ? 'text-[#C26D43] dark:text-[#E28E64]'
               : isCompleted
-              ? 'text-[#3F6F4A]'
-              : 'text-[#2F2B28]'
+              ? 'text-[#3F6F4A] dark:text-[#74D69B]'
+              : 'text-[#2F2B28] dark:text-[#EDE8E1]'
           }`}
         >
           {formattedTime}
@@ -325,7 +325,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
 
         <span
           data-testid={`${primaryTestIdPrefix}-status-label`}
-          className="hidden xl:inline text-[9.5px] font-semibold text-[#8A8279] whitespace-nowrap"
+          className="hidden xl:inline text-[9.5px] font-semibold text-[#8A8279] dark:text-[#9A9187] whitespace-nowrap"
         >
           {isRunning
             ? isBreak
@@ -360,7 +360,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         }
         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           isRunning
-            ? 'bg-[#F5DFD0] hover:bg-[#EED2BF] text-[#9A4E28] border border-[#E5C5AF]'
+            ? 'bg-[#F5DFD0] dark:bg-[#38261E] hover:bg-[#EED2BF] dark:hover:bg-[#483127] text-[#9A4E28] dark:text-[#F0A882] border border-[#E5C5AF] dark:border-[#523A2E]'
             : 'bg-[#C26D43] hover:bg-[#AD5D35] text-white shadow-2xs'
         }`}
       >
@@ -387,8 +387,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         title="Reset timer to full block"
         className={`p-1 rounded-full transition-colors shrink-0 ${
           canReset
-            ? 'text-[#6E665E] hover:text-[#2F2B28] hover:bg-[#EFECE6] cursor-pointer'
-            : 'text-[#C5BCB0] opacity-45 cursor-not-allowed'
+            ? 'text-[#6E665E] dark:text-[#A8A199] hover:text-[#2F2B28] dark:hover:text-[#EDE8E1] hover:bg-[#EFECE6] dark:hover:bg-[#28231E] cursor-pointer'
+            : 'text-[#C5BCB0] dark:text-[#524B43] opacity-45 cursor-not-allowed'
         }`}
       >
         <RotateCcw className="w-3 h-3" />
@@ -401,7 +401,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           title={`${state.completedSessions} focus block${
             state.completedSessions === 1 ? '' : 's'
           } completed`}
-          className="hidden sm:inline-flex items-center gap-1 text-[9.5px] font-bold text-[#3F6F4A] bg-[#DFECE0] px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap"
+          className="hidden sm:inline-flex items-center gap-1 text-[9.5px] font-bold text-[#3F6F4A] dark:text-[#74D69B] bg-[#DFECE0] dark:bg-[#1B2F21] px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap border border-[#C5DEC7] dark:border-[#274830]"
         >
           <CheckCircle2 className="w-2.5 h-2.5" />
           <span>{state.completedSessions}</span>
@@ -411,7 +411,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
       {/* Subtle Bottom Linear Countdown Progress Bar */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#EFECE6] overflow-hidden rounded-full pointer-events-none"
+        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#EFECE6] dark:bg-[#28231E] overflow-hidden rounded-full pointer-events-none"
       >
         <div
           data-testid={`${primaryTestIdPrefix}-progress-bar`}

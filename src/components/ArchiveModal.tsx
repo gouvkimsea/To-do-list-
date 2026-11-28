@@ -132,13 +132,13 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
 
         {/* Summary & Quick Action Banner */}
         <div className="px-4 sm:px-5 pt-3.5 pb-2 space-y-2.5 shrink-0">
-          <div className="bg-white border border-[#E6DFD3] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="bg-white dark:bg-[#231F1C] border border-[#E6DFD3] dark:border-[#38332E] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="space-y-0.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2F2B28]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
                 <Sparkles className="w-3.5 h-3.5 text-[#C26D43] shrink-0" />
                 <span>Keep Your Daily View Uncluttered</span>
               </div>
-              <p className="text-[11px] text-[#6E675F]">
+              <p className="text-[11px] text-[#6E675F] dark:text-[#A8A199]">
                 Archived tasks are hidden from active daily columns while
                 preserving full completion history, notes, and tags.
               </p>
@@ -161,7 +161,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
           {archivedTasks.length > 0 && (
             <div className="relative flex items-center">
               <Search
-                className="w-3.5 h-3.5 text-[#8A8279] absolute left-3 pointer-events-none"
+                className="w-3.5 h-3.5 text-[#8A8279] dark:text-[#7A7269] absolute left-3 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -171,14 +171,14 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                 placeholder="Filter archived history by task, day, category, or priority..."
                 aria-label="Search archived tasks"
                 data-testid="archive-search-input"
-                className="w-full bg-white border border-[#DED8CE] focus:border-[#C87D55] focus:ring-2 focus:ring-[#C87D55]/25 rounded-xl pl-8 pr-8 py-1.5 text-xs font-medium text-[#2F2B28] placeholder:text-[#9C948B] focus:outline-none transition-all"
+                className="w-full bg-white dark:bg-[#231F1C] border border-[#DED8CE] dark:border-[#38332E] focus:border-[#C87D55] dark:focus:border-[#E2A88C] focus:ring-2 focus:ring-[#C87D55]/25 rounded-xl pl-8 pr-8 py-1.5 text-xs font-medium text-[#2F2B28] dark:text-[#EDE8E1] placeholder:text-[#9C948B] dark:placeholder:text-[#7A7269] focus:outline-none transition-all"
               />
               {searchQuery.trim().length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear archive search"
-                  className="absolute right-2.5 text-[#8A8279] hover:text-[#2F2B28] p-0.5 rounded-full cursor-pointer"
+                  className="absolute right-2.5 text-[#8A8279] hover:text-[#2F2B28] dark:hover:text-[#EDE8E1] p-0.5 rounded-full cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -195,15 +195,15 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
           {archivedTasks.length === 0 ? (
             <div
               data-testid="archive-empty-state"
-              className="h-52 flex flex-col items-center justify-center text-center px-4 bg-white/70 border border-dashed border-[#DED6CA] rounded-xl"
+              className="h-52 flex flex-col items-center justify-center text-center px-4 bg-white/70 dark:bg-[#231F1C]/70 border border-dashed border-[#DED6CA] dark:border-[#38332E] rounded-xl"
             >
-              <div className="w-10 h-10 rounded-full bg-[#F4EFE6] text-[#B05C37] flex items-center justify-center mb-2.5">
+              <div className="w-10 h-10 rounded-full bg-[#F4EFE6] dark:bg-[#2B2622] text-[#B05C37] dark:text-[#E28E64] flex items-center justify-center mb-2.5">
                 <Archive className="w-5 h-5" />
               </div>
-              <p className="text-xs sm:text-sm font-bold text-[#2F2B28]">
+              <p className="text-xs sm:text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
                 Your Archive is currently empty
               </p>
-              <p className="text-[11px] sm:text-xs text-[#7A7269] max-w-md mt-1">
+              <p className="text-[11px] sm:text-xs text-[#7A7269] dark:text-[#A8A199] max-w-md mt-1">
                 Move completed tasks into the archive to declutter your active
                 weekly columns while keeping a searchable log of everything
                 you&apos;ve accomplished.
@@ -224,14 +224,14 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
               )}
             </div>
           ) : filteredTasks.length === 0 ? (
-            <div className="h-40 flex flex-col items-center justify-center text-center px-4 bg-white/70 border border-dashed border-[#DED6CA] rounded-xl">
-              <p className="text-xs font-bold text-[#4A433C]">
+            <div className="h-40 flex flex-col items-center justify-center text-center px-4 bg-white/70 dark:bg-[#231F1C]/70 border border-dashed border-[#DED6CA] dark:border-[#38332E] rounded-xl">
+              <p className="text-xs font-bold text-[#4A433C] dark:text-[#EDE8E1]">
                 No archived tasks match &ldquo;{searchQuery.trim()}&rdquo;
               </p>
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="mt-2 text-[11px] font-bold text-[#B05C37] hover:underline cursor-pointer"
+                className="mt-2 text-[11px] font-bold text-[#B05C37] dark:text-[#E28E64] hover:underline cursor-pointer"
               >
                 Reset filter
               </button>
@@ -248,7 +248,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                   <div
                     key={item.archiveId}
                     data-testid={`archived-task-item-${item.archiveId}`}
-                    className="bg-white border border-[#E6DFD3] hover:border-[#D6CBB9] rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-all shadow-2xs"
+                    className="bg-white dark:bg-[#231F1C] border border-[#E6DFD3] dark:border-[#38332E] hover:border-[#D6CBB9] dark:hover:border-[#4A433C] rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-all shadow-2xs"
                   >
                     <div className="flex items-start gap-2.5 min-w-0 flex-1">
                       <span
@@ -261,26 +261,26 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
 
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-bold text-[#2F2B28] line-through decoration-[#B0A89E]">
+                          <span className="text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1] line-through decoration-[#B0A89E] dark:decoration-[#6B635A]">
                             {item.text}
                           </span>
                           {showDualLabel && (
-                            <span className="text-[11px] font-medium text-[#7A7269]">
+                            <span className="text-[11px] font-medium text-[#7A7269] dark:text-[#9A9187]">
                               ({item.linkedDetailedText})
                             </span>
                           )}
                         </div>
 
                         {item.notes && item.notes.trim().length > 0 && (
-                          <div className="flex items-start gap-1 text-[11px] text-[#6E675F] bg-[#FAF7F2] px-2 py-1 rounded border border-[#EFEAE1]">
-                            <FileText className="w-3 h-3 text-[#B86B43] shrink-0 mt-0.5" />
+                          <div className="flex items-start gap-1 text-[11px] text-[#6E675F] dark:text-[#A8A199] bg-[#FAF7F2] dark:bg-[#1E1B18] px-2 py-1 rounded border border-[#EFEAE1] dark:border-[#332D28]">
+                            <FileText className="w-3 h-3 text-[#B86B43] dark:text-[#E28E64] shrink-0 mt-0.5" />
                             <span className="line-clamp-2">{item.notes}</span>
                           </div>
                         )}
 
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#6E675F] bg-[#F4EFE6] px-2 py-0.5 rounded-full">
-                            <Calendar className="w-2.5 h-2.5 text-[#8C7A6B]" />
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#6E675F] dark:text-[#A8A199] bg-[#F4EFE6] dark:bg-[#28231E] px-2 py-0.5 rounded-full">
+                            <Calendar className="w-2.5 h-2.5 text-[#8C7A6B] dark:text-[#B5ADA3]" />
                             {item.sourceLabel}
                           </span>
 
@@ -314,7 +314,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                             {item.priority}
                           </span>
 
-                          <span className="text-[10px] text-[#9C948B] tabular-nums">
+                          <span className="text-[10px] text-[#9C948B] dark:text-[#80776D] tabular-nums">
                             Archived {formatArchivedTimestamp(item.archivedAt)}
                           </span>
                         </div>
@@ -328,9 +328,9 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                         aria-label={`Restore archived task "${item.text}"`}
                         data-testid={`restore-archived-task-${item.archiveId}`}
                         title="Restore task to active board"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-[#EAE1D3] text-[#3B3530] text-[11px] font-bold transition-colors cursor-pointer touch-manipulation min-h-[36px]"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F4EFE6] dark:bg-[#28231E] hover:bg-[#EAE1D3] dark:hover:bg-[#332C25] text-[#3B3530] dark:text-[#EDE8E1] text-[11px] font-bold transition-colors cursor-pointer touch-manipulation min-h-[36px]"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-[#B05C37]" />
+                        <RotateCcw className="w-3.5 h-3.5 text-[#B05C37] dark:text-[#E28E64]" />
                         <span>Restore</span>
                       </button>
 
@@ -340,7 +340,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                         aria-label={`Permanently delete archived task "${item.text}"`}
                         data-testid={`delete-archived-task-${item.archiveId}`}
                         title="Delete permanently from archive"
-                        className="p-2 rounded-lg text-[#9C9288] hover:text-[#9E3F38] hover:bg-[#FDECEB] transition-colors cursor-pointer touch-manipulation min-h-[36px] min-w-[36px] flex items-center justify-center"
+                        className="p-2 rounded-lg text-[#9C9288] dark:text-[#80776D] hover:text-[#9E3F38] dark:hover:text-[#FF8A8A] hover:bg-[#FDECEB] dark:hover:bg-[#381E1C] transition-colors cursor-pointer touch-manipulation min-h-[36px] min-w-[36px] flex items-center justify-center"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -353,7 +353,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-[#EFEBE4] px-4 sm:px-5 py-2.5 border-t border-[#E2D9CC] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="bg-[#EFEBE4] dark:bg-[#28231E] px-4 sm:px-5 py-2.5 border-t border-[#E2D9CC] dark:border-[#38332E] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
             {archivedTasks.length > 0 && (
               <>
@@ -361,9 +361,9 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                   type="button"
                   onClick={onRestoreAll}
                   data-testid="archive-restore-all-btn"
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-[#F4EFE6] border border-[#D8CFC2] text-[#3B3530] text-[11px] font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-[#231F1C] hover:bg-[#F4EFE6] dark:hover:bg-[#2D2823] border border-[#D8CFC2] dark:border-[#38332E] text-[#3B3530] dark:text-[#EDE8E1] text-[11px] font-bold transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3 h-3 text-[#4A8B63]" />
+                  <RotateCcw className="w-3 h-3 text-[#4A8B63] dark:text-[#74D69B]" />
                   <span>Restore All ({archivedTasks.length})</span>
                 </button>
 
@@ -371,7 +371,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                   type="button"
                   onClick={onClearArchive}
                   data-testid="archive-clear-all-btn"
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-[#FDECEB] border border-[#D8CFC2] text-[#8C3B32] text-[11px] font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-[#231F1C] hover:bg-[#FDECEB] dark:hover:bg-[#381E1C] border border-[#D8CFC2] dark:border-[#38332E] text-[#8C3B32] dark:text-[#FF8A8A] text-[11px] font-bold transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3 h-3" />
                   <span>Empty Archive</span>
@@ -381,9 +381,9 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
-            <span className="text-[10px] text-[#7A7269] hidden sm:inline">
+            <span className="text-[10px] text-[#7A7269] dark:text-[#9A9187] hidden sm:inline">
               Shortcut: Press{' '}
-              <kbd className="px-1 py-0.5 font-bold bg-white border border-[#D8CFC2] rounded text-[#4A433C]">
+              <kbd className="px-1 py-0.5 font-bold bg-white dark:bg-[#2B2622] border border-[#D8CFC2] dark:border-[#423C35] rounded text-[#4A433C] dark:text-[#D5CFC7]">
                 A
               </kbd>{' '}
               anytime
@@ -391,7 +391,7 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="bg-[#2F2B28] hover:bg-[#433E39] text-white text-xs font-bold px-4 py-1.5 rounded-full transition-colors cursor-pointer"
+              className="bg-[#2F2B28] dark:bg-[#FAF7F2] hover:bg-[#433E39] dark:hover:bg-[#EAE4DC] text-white dark:text-[#1E1B18] text-xs font-bold px-4 py-1.5 rounded-full transition-colors cursor-pointer"
             >
               Done
             </button>

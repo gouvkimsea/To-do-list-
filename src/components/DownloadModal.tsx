@@ -206,32 +206,32 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         <div className="p-4 sm:p-6">
           {activeTab === 'download' ? (
             <div className="space-y-4">
-              <p className="text-xs text-[#6E675F] leading-relaxed">
+              <p className="text-xs text-[#6E675F] dark:text-[#A8A199] leading-relaxed">
                 Download your standalone files directly to your device. Your current tasks and selected{' '}
-                <strong className="text-[#2F2B28]">{theme.name}</strong> theme are included automatically.
+                <strong className="text-[#2F2B28] dark:text-[#EDE8E1]">{theme.name}</strong> theme are included automatically.
               </p>
 
               {downloadedItem && (
-                <div className="flex items-center gap-2 bg-[#E3F1E6] border border-[#B8DEC0] text-[#265D36] px-3.5 py-2.5 rounded-xl text-xs font-semibold">
+                <div className="flex items-center gap-2 bg-[#E3F1E6] dark:bg-[#1B2F21] border border-[#B8DEC0] dark:border-[#274830] text-[#265D36] dark:text-[#74D69B] px-3.5 py-2.5 rounded-xl text-xs font-semibold">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{downloadedItem}</span>
                 </div>
               )}
 
               {importError && (
-                <div className="flex items-center gap-2 bg-[#FDE8E8] border border-[#F8B4B4] text-[#9B1C1C] px-3.5 py-2.5 rounded-xl text-xs font-semibold">
+                <div className="flex items-center gap-2 bg-[#FDE8E8] dark:bg-[#381E1C] border border-[#F8B4B4] dark:border-[#522926] text-[#9B1C1C] dark:text-[#FF8A8A] px-3.5 py-2.5 rounded-xl text-xs font-semibold">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{importError}</span>
                 </div>
               )}
 
               <div className="space-y-2.5">
-                <div className="bg-white border border-[#E8E2D8] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="text-sm font-bold text-[#2F2B28]">
+                    <div className="text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
                       1. Interactive HTML Dashboard (my-tasks.html)
                     </div>
-                    <div className="text-xs text-[#8A8279]">
+                    <div className="text-xs text-[#8A8279] dark:text-[#9A9187]">
                       Opens in any browser · works offline · saves automatically
                     </div>
                   </div>
@@ -245,12 +245,12 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   </button>
                 </div>
 
-                <div className="bg-white border border-[#E8E2D8] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="text-sm font-bold text-[#2F2B28]">
+                    <div className="text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
                       2. Google Sheets &amp; Excel Tracker (.csv)
                     </div>
-                    <div className="text-xs text-[#8A8279]">
+                    <div className="text-xs text-[#8A8279] dark:text-[#9A9187]">
                       Horizontal 7-day layout with completion totals
                     </div>
                   </div>
@@ -268,13 +268,13 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   </button>
                 </div>
 
-                <div className="bg-white border border-[#E8E2D8] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="text-sm font-bold text-[#2F2B28] flex items-center gap-1.5">
-                      <Database className="w-3.5 h-3.5 text-[#5A524A]" />
+                    <div className="text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1] flex items-center gap-1.5">
+                      <Database className="w-3.5 h-3.5 text-[#5A524A] dark:text-[#A8A199]" />
                       <span>3. Full Data Backup &amp; Restore (.json)</span>
                     </div>
-                    <div className="text-xs text-[#8A8279]">
+                    <div className="text-xs text-[#8A8279] dark:text-[#9A9187]">
                       Transfer full planner state, archives &amp; goals between devices
                     </div>
                   </div>
@@ -287,7 +287,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                           setDownloadedItem('Exported JSON backup file to your device!');
                           setImportError(null);
                         }}
-                        className="bg-[#4A433C] hover:bg-[#38332E] text-white px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="bg-[#4A433C] dark:bg-[#38332E] hover:bg-[#38332E] dark:hover:bg-[#453F39] text-white px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Export Backup</span>
@@ -305,7 +305,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="bg-[#FAF7F2] hover:bg-[#EFEBE4] text-[#4A433C] border border-[#DDD5C7] px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          className="bg-[#FAF7F2] dark:bg-[#28231E] hover:bg-[#EFEBE4] dark:hover:bg-[#332C25] text-[#4A433C] dark:text-[#EDE8E1] border border-[#DDD5C7] dark:border-[#38332E] px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Upload className="w-3.5 h-3.5" />
                           <span>Restore</span>
@@ -318,19 +318,19 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="bg-white border border-[#E8E2D8] rounded-xl p-4 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#B07B54] uppercase tracking-wider">
+              <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-4 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#B07B54] dark:text-[#E28E64] uppercase tracking-wider">
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>How the Interactive Dashboard Works</span>
                 </div>
-                <ol className="text-xs text-[#4A433C] space-y-2 list-decimal list-inside leading-relaxed">
+                <ol className="text-xs text-[#4A433C] dark:text-[#D5CEC4] space-y-2 list-decimal list-inside leading-relaxed">
                   <li>
                     <strong>Open the file in any browser:</strong> Double-click{' '}
-                    <code>my-tasks.html</code> or use the live dashboard right on this page.
+                    <code className="bg-[#FAF6F0] dark:bg-[#2B2622] px-1 py-0.5 rounded text-[#2F2B28] dark:text-[#EDE8E1]">my-tasks.html</code> or use the live dashboard right on this page.
                   </li>
                   <li>
                     <strong>Bookmark with one star click:</strong> Press{' '}
-                    <code>Ctrl+D</code> / <code>Cmd+D</code> to keep it on your bookmark bar.
+                    <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2B2622] border border-[#DCD3C6] dark:border-[#38332E] rounded text-[#2F2B28] dark:text-[#EDE8E1]">Ctrl+D</kbd> / <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2B2622] border border-[#DCD3C6] dark:border-[#38332E] rounded text-[#2F2B28] dark:text-[#EDE8E1]">Cmd+D</kbd> to keep it on your bookmark bar.
                   </li>
                   <li>
                     <strong>Click anything to update instantly:</strong> Check off tasks, tap any colored dot to cycle High / Med / Low priority, or tap status pills to cycle To Do / In Progress / Done.
@@ -347,7 +347,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-full text-xs font-bold text-[#5A534C] hover:bg-[#EFEBE4] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-full text-xs font-bold text-[#5A534C] dark:text-[#EDE8E1] hover:bg-[#EFEBE4] dark:hover:bg-[#28231E] transition-colors cursor-pointer"
             >
               Done
             </button>

@@ -182,4 +182,28 @@ test('index.css styles calendar date picker indicator and secondary buttons for 
   );
 });
 
+test('ArchiveModal and DownloadModal implement cohesive dark mode styling across surfaces and lists', () => {
+  const archivePath = path.resolve(process.cwd(), 'src/components/ArchiveModal.tsx');
+  const archiveContent = fs.readFileSync(archivePath, 'utf8');
+  assert.ok(archiveContent.includes('dark:bg-[#1E1B18]'), 'ArchiveModal must style dialog body in dark mode');
+  assert.ok(archiveContent.includes('dark:bg-[#231F1C]'), 'ArchiveModal must style card items in dark mode');
+  assert.ok(archiveContent.includes('dark:border-[#38332E]'), 'ArchiveModal must style borders in dark mode');
+  assert.ok(archiveContent.includes('dark:text-[#EDE8E1]'), 'ArchiveModal must style text in dark mode');
+
+  const downloadPath = path.resolve(process.cwd(), 'src/components/DownloadModal.tsx');
+  const downloadContent = fs.readFileSync(downloadPath, 'utf8');
+  assert.ok(downloadContent.includes('dark:bg-[#1E1B18]'), 'DownloadModal must style dialog body in dark mode');
+  assert.ok(downloadContent.includes('dark:bg-[#231F1C]'), 'DownloadModal must style action cards in dark mode');
+  assert.ok(downloadContent.includes('dark:text-[#EDE8E1]'), 'DownloadModal must style typography in dark mode');
+});
+
+test('PomodoroTimer implements cohesive dark mode styling across progress ring, buttons, and badges', () => {
+  const pomodoroPath = path.resolve(process.cwd(), 'src/components/PomodoroTimer.tsx');
+  const pomodoroContent = fs.readFileSync(pomodoroPath, 'utf8');
+  assert.ok(pomodoroContent.includes('dark:bg-[#1E1B18]'), 'PomodoroTimer container must style dark surface');
+  assert.ok(pomodoroContent.includes('dark:border-[#38332E]'), 'PomodoroTimer border must use dark theme token');
+  assert.ok(pomodoroContent.includes('dark:text-[#EDE8E1]'), 'PomodoroTimer time display must be soft ivory');
+  assert.ok(pomodoroContent.includes('dark:bg-[#28231E]'), 'PomodoroTimer mode switch pill must use dark neutral');
+});
+
 
