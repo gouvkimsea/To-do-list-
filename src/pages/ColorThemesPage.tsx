@@ -100,7 +100,7 @@ export const ColorThemesPage: React.FC<SharedDashboardPageProps> = ({
               })}
             </div>
 
-            <p className="text-center text-xs sm:text-sm font-semibold text-[#8A8279] mt-4">
+            <p className="text-center text-xs sm:text-sm font-semibold text-[#8A8279] dark:text-[#9E968D] mt-4">
               Switch any time with one click — your tasks stay exactly where they
               are
             </p>

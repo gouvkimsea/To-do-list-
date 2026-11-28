@@ -65,7 +65,7 @@ Starts the local development server at `http://localhost:3000`.
 npm test
 ```
 
-Runs the test suite (115 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, inline priority shortcuts, modal dark surfaces, and CSV exports.
+Runs the test suite (116 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, inline priority shortcuts, modal and page dark surfaces, and CSV exports.
 
 ### Typecheck & Linting
 

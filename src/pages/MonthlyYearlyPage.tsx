@@ -83,7 +83,7 @@ export const MonthlyYearlyPage: React.FC<SharedDashboardPageProps> = ({
                     instancePrefix="monthly-preview"
                   />
                 </BrowserFrame>
-                <span className="mt-2 text-sm sm:text-base font-extrabold text-[#B86B43]">
+                <span className="mt-2 text-sm sm:text-base font-extrabold text-[#B86B43] dark:text-[#E2A88C]">
                   Monthly goals
                 </span>
               </div>
@@ -124,22 +124,22 @@ export const MonthlyYearlyPage: React.FC<SharedDashboardPageProps> = ({
                     instancePrefix="yearly-preview"
                   />
                 </BrowserFrame>
-                <span className="mt-2 text-sm sm:text-base font-extrabold text-[#6D5B98]">
+                <span className="mt-2 text-sm sm:text-base font-extrabold text-[#6D5B98] dark:text-[#B7A4E8]">
                   Yearly goals
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 pt-2 border-t border-[#ECE7DF] text-center space-y-2">
+            <div className="mt-4 pt-2 border-t border-[#ECE7DF] dark:border-[#38332E] text-center space-y-2">
               <div className="flex flex-wrap items-center justify-center gap-2.5">
-                <span className="bg-[#F5DFD0] text-[#B05C37] font-bold text-xs px-4 py-1 rounded-full">
+                <span className="bg-[#F5DFD0] dark:bg-[#3D2C24] text-[#B05C37] dark:text-[#E2A88C] font-bold text-xs px-4 py-1 rounded-full">
                   Monthly completion %
                 </span>
-                <span className="bg-[#E6E2F3] text-[#5D508C] font-bold text-xs px-4 py-1 rounded-full">
+                <span className="bg-[#E6E2F3] dark:bg-[#2F283D] text-[#5D508C] dark:text-[#B7A4E8] font-bold text-xs px-4 py-1 rounded-full">
                   Yearly goal tracking
                 </span>
               </div>
-              <p className="text-xs font-semibold text-[#8A8279]">
+              <p className="text-xs font-semibold text-[#8A8279] dark:text-[#9E968D]">
                 A dedicated list and progress charts for the month and the year
               </p>
             </div>

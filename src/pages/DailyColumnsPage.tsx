@@ -51,7 +51,7 @@ export const DailyColumnsPage: React.FC<SharedDashboardPageProps> = ({
             <button
               type="button"
               onClick={() => setShowAllDays((prev) => !prev)}
-              className="text-[10px] sm:text-[11px] font-bold text-[#7A624D] hover:text-[#2F2B28] bg-[#FAF7F2] hover:bg-white border border-[#E2D9CC] rounded-full px-2.5 py-0.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-[10px] sm:text-[11px] font-bold text-[#7A624D] dark:text-[#D5CEC4] hover:text-[#2F2B28] dark:hover:text-[#EDE8E1] bg-[#FAF7F2] dark:bg-[#28231E] hover:bg-white dark:hover:bg-[#332C25] border border-[#E2D9CC] dark:border-[#38332E] rounded-full px-2.5 py-0.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               {showAllDays ? '4-Day Close-Up' : 'All 7 Days'}
             </button>
@@ -103,19 +103,19 @@ export const DailyColumnsPage: React.FC<SharedDashboardPageProps> = ({
             onOpenShortcutsModal={onOpenShortcutsModal}
           />
 
-          <div className="px-3 sm:px-4 pb-3 pt-2 border-t border-[#ECE7DF] text-center space-y-1.5">
+          <div className="px-3 sm:px-4 pb-3 pt-2 border-t border-[#ECE7DF] dark:border-[#38332E] text-center space-y-1.5">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <span className="bg-[#F5DFD0] text-[#B05C37] font-bold text-xs px-4 py-1 rounded-full whitespace-nowrap">
+              <span className="bg-[#F5DFD0] dark:bg-[#3D2C24] text-[#B05C37] dark:text-[#E2A88C] font-bold text-xs px-4 py-1 rounded-full whitespace-nowrap">
                 Easy to read
               </span>
-              <span className="bg-[#DFECE0] text-[#3F6F4A] font-bold text-xs px-4 py-1 rounded-full whitespace-nowrap">
+              <span className="bg-[#DFECE0] dark:bg-[#243628] text-[#3F6F4A] dark:text-[#7FD48C] font-bold text-xs px-4 py-1 rounded-full whitespace-nowrap">
                 Quick to click
               </span>
-              <span className="bg-[#E6E2F3] text-[#5D508C] font-bold text-xs px-4 py-1 rounded-full whitespace-nowrap">
+              <span className="bg-[#E6E2F3] dark:bg-[#2F283D] text-[#5D508C] dark:text-[#B7A4E8] font-bold text-xs px-4 py-1 rounded-full whitespace-nowrap">
                 Fits your flow
               </span>
             </div>
-            <p className="text-xs font-semibold text-[#8A8279]">
+            <p className="text-xs font-semibold text-[#8A8279] dark:text-[#9E968D]">
               No cramped cells or tiny text — drag tasks within a day or across
               days of the week
             </p>

@@ -64,14 +64,14 @@ export const HowItWorksPage: React.FC<SharedDashboardPageProps> = ({
               type="button"
               onClick={handleBookmarkClick}
               aria-label="Bookmark this dashboard"
-              className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF7F2] px-2.5 py-1 rounded-full shadow-xs border border-[#E8E0D5] cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-white dark:bg-[#1E1B18] hover:bg-[#FAF7F2] dark:hover:bg-[#28231E] px-2.5 py-1 rounded-full shadow-xs border border-[#E8E0D5] dark:border-[#38332E] cursor-pointer"
             >
               <Star
                 className={`w-3.5 h-3.5 text-[#E4B34C] ${
                   bookmarked ? 'fill-[#E4B34C]' : ''
                 }`}
               />
-              <span className="text-[11px] font-bold text-[#9C7B49]">
+              <span className="text-[11px] font-bold text-[#9C7B49] dark:text-[#E2A88C]">
                 {bookmarked ? 'bookmarked!' : 'bookmark it'}
               </span>
             </button>
@@ -112,7 +112,7 @@ export const HowItWorksPage: React.FC<SharedDashboardPageProps> = ({
             instancePrefix="fullweek"
           />
 
-          <div className="px-3 sm:px-4 pb-3 pt-2 border-t border-[#ECE7DF] space-y-2.5">
+          <div className="px-3 sm:px-4 pb-3 pt-2 border-t border-[#ECE7DF] dark:border-[#38332E] space-y-2.5">
             {/* 3 Numbered Step Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full">
               {[
@@ -134,16 +134,16 @@ export const HowItWorksPage: React.FC<SharedDashboardPageProps> = ({
               ].map((card) => (
                 <div
                   key={card.step}
-                  className="bg-white rounded-2xl border border-[#EDE6DC] shadow-[0_10px_28px_-8px_rgba(68,53,39,0.08)] p-3 text-center flex items-center justify-center gap-3"
+                  className="bg-white dark:bg-[#1E1B18] rounded-2xl border border-[#EDE6DC] dark:border-[#38332E] shadow-[0_10px_28px_-8px_rgba(68,53,39,0.08)] p-3 text-center flex items-center justify-center gap-3"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#F5DFD0] text-[#B86741] font-extrabold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                  <div className="w-8 h-8 rounded-full bg-[#F5DFD0] dark:bg-[#3D2C24] text-[#B86741] dark:text-[#E2A88C] font-extrabold text-sm flex items-center justify-center shrink-0 tabular-nums">
                     {card.step}
                   </div>
                   <div className="text-left">
-                    <h3 className="font-bold text-xs sm:text-sm text-[#2F2B28]">
+                    <h3 className="font-bold text-xs sm:text-sm text-[#2F2B28] dark:text-[#EDE8E1]">
                       {card.title}
                     </h3>
-                    <p className="text-[11px] font-medium text-[#8A8279]">
+                    <p className="text-[11px] font-medium text-[#8A8279] dark:text-[#9E968D]">
                       {card.subtitle}
                     </p>
                   </div>
@@ -153,11 +153,11 @@ export const HowItWorksPage: React.FC<SharedDashboardPageProps> = ({
 
             {/* Bottom Auto-Save Banner */}
             <div className="flex justify-center">
-              <div className="bg-[#EFF3EE] border border-[#DCE6DA] rounded-full px-4 py-1.5 inline-flex items-center gap-2 shadow-xs">
-                <span className="w-4 h-4 rounded-full bg-[#4E7E59] text-white flex items-center justify-center shrink-0">
+              <div className="bg-[#EFF3EE] dark:bg-[#1B2F21] border border-[#DCE6DA] dark:border-[#274830] rounded-full px-4 py-1.5 inline-flex items-center gap-2 shadow-xs">
+                <span className="w-4 h-4 rounded-full bg-[#4E7E59] dark:bg-[#2E5837] text-white flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3 stroke-[3]" />
                 </span>
-                <span className="text-xs font-bold text-[#446B4D]">
+                <span className="text-xs font-bold text-[#446B4D] dark:text-[#7FD48C]">
                   Auto-saves to your device — no account, no cloud, no subscription
                 </span>
               </div>

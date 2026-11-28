@@ -39,12 +39,12 @@ export const SpreadsheetPage: React.FC<SharedDashboardPageProps> = ({
               onExportCsv={onExportCsv}
             />
 
-            <div className="mt-4 pt-2 border-t border-[#ECE7DF] text-center space-y-1">
-              <p className="text-xs sm:text-sm font-bold text-[#7A7269]">
+            <div className="mt-4 pt-2 border-t border-[#ECE7DF] dark:border-[#38332E] text-center space-y-1">
+              <p className="text-xs sm:text-sm font-bold text-[#7A7269] dark:text-[#D5CEC4]">
                 Same colour-coding, dropdowns &amp; auto-totals — import to Google
                 Sheets or open in Excel
               </p>
-              <p className="text-xs font-medium text-[#9C948B]">
+              <p className="text-xs font-medium text-[#9C948B] dark:text-[#9E968D]">
                 For anyone who would rather work in a spreadsheet
               </p>
             </div>

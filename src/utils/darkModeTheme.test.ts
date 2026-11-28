@@ -206,4 +206,22 @@ test('PomodoroTimer implements cohesive dark mode styling across progress ring, 
   assert.ok(pomodoroContent.includes('dark:bg-[#28231E]'), 'PomodoroTimer mode switch pill must use dark neutral');
 });
 
+test('Application section pages implement cohesive dark mode classes across cards and footers', () => {
+  const pages = [
+    'src/pages/DailyColumnsPage.tsx',
+    'src/pages/HowItWorksPage.tsx',
+    'src/pages/MonthlyYearlyPage.tsx',
+    'src/pages/SpreadsheetPage.tsx',
+    'src/pages/ColorThemesPage.tsx',
+  ];
+
+  for (const pageRelPath of pages) {
+    const pageContent = fs.readFileSync(path.resolve(process.cwd(), pageRelPath), 'utf8');
+    assert.ok(
+      pageContent.includes('dark:border-[#38332E]') || pageContent.includes('dark:text-[#9E968D]'),
+      `${pageRelPath} must include dark mode token classes`
+    );
+  }
+});
+
 
