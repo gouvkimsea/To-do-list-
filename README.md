@@ -24,7 +24,7 @@ A production-ready, interactive, and self-saving Weekly, Monthly, and Yearly To-
   - Optional Web Audio completion bell with mute toggle.
 - **Offline & Self-Saving**: Instant `localStorage` auto-persistence with graceful corrupted-data recovery and built-in ErrorBoundary.
 - **Export & Backup**: One-click CSV spreadsheet export and standalone offline HTML export.
-- **PWA & Production Ready**: Web app manifest, SEO Open Graph / Twitter meta tags, responsive typography, and cross-platform SPA routing support.
+- **PWA & Production Ready**: Web app manifest, offline service worker (`/sw.js`) with asset precaching, SEO Open Graph / Twitter meta tags, responsive typography, and cross-platform SPA routing support.
 
 ---
 
@@ -60,7 +60,7 @@ Starts the local development server at `http://localhost:3000`.
 npm test
 ```
 
-Runs the test suite (103 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, and CSV exports.
+Runs the test suite (107 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, and CSV exports.
 
 ### Typecheck & Linting
 

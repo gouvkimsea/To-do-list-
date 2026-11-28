@@ -6,24 +6,33 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test-and-build:
+    name: Test & Build (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck
+      - name: Typecheck & lint
         run: npm run lint
 
       - name: Run test suite
@@ -35,8 +44,11 @@ jobs:
       - name: Verify build artifacts
         run: |
           test -f dist/index.html || exit 1
-          echo "Verified dist/index.html exists"
+          test -f dist/sw.js || exit 1
+          echo "Verified dist/index.html and dist/sw.js exist"
 
       - name: Test Docker container build
+        if: matrix.node-version == 22
         run: docker build -t interactive-todo:test .
+
 
