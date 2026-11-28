@@ -72,7 +72,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             onClick={onClose}
             aria-label="Close keyboard shortcuts modal"
             data-testid="close-shortcuts-modal-btn"
-            className="text-[#7A7269] hover:text-[#2F2B28] px-2 py-1 rounded-lg transition-colors cursor-pointer shrink-0 flex items-center gap-1 text-xs font-semibold touch-manipulation min-h-[36px]"
+            className="text-[#7A7269] hover:text-[#2F2B28] dark:text-[#A8A199] dark:hover:text-[#EDE8E1] px-2 py-1 rounded-lg transition-colors cursor-pointer shrink-0 flex items-center gap-1 text-xs font-semibold touch-manipulation min-h-[36px]"
           >
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-bold bg-white dark:bg-[#2B2622] border border-[#D8CFC2] dark:border-[#423C35] rounded text-[#5A534C] dark:text-[#D5CFC7]">
               Esc
@@ -84,19 +84,19 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         {/* Scrollable Content */}
         <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
           {/* Quick Highlight Banner */}
-          <div className="bg-white border border-[#E6DFD3] rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-white dark:bg-[#231F1C] border border-[#E6DFD3] dark:border-[#38332E] rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2F2B28]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
                 <Sparkles className="w-3.5 h-3.5 text-[#C26D43] shrink-0" />
                 <span>Instant Local Save &amp; Keyboard Flow</span>
               </div>
-              <p className="text-[11px] sm:text-xs text-[#6E675F]">
+              <p className="text-[11px] sm:text-xs text-[#6E675F] dark:text-[#A8A199]">
                 Press{' '}
-                <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F4EFE6] border border-[#DDD4C6] rounded text-[#2F2B28]">
+                <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F4EFE6] dark:bg-[#2D2823] border border-[#DDD4C6] dark:border-[#443E38] rounded text-[#2F2B28] dark:text-[#EDE8E1]">
                   Ctrl + Enter
                 </kbd>{' '}
                 (or{' '}
-                <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F4EFE6] border border-[#DDD4C6] rounded text-[#2F2B28]">
+                <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F4EFE6] dark:bg-[#2D2823] border border-[#DDD4C6] dark:border-[#443E38] rounded text-[#2F2B28] dark:text-[#EDE8E1]">
                   ⌘ + Enter
                 </kbd>
                 ) anytime to commit your active task or note and confirm local
@@ -117,6 +117,84 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             </button>
           </div>
 
+          {/* Smart Quick-Add Syntax Guide */}
+          <div className="space-y-2">
+            <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#8C7A6B] dark:text-[#B5ADA3] px-1 flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3 text-[#C26D43]" />
+              <span>Smart Quick-Add Syntax</span>
+            </h3>
+            <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl divide-y divide-[#F2ECE3] dark:divide-[#332D28]">
+              <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
+                    Priority Shortcuts
+                  </div>
+                  <div className="text-[11px] text-[#7A7269] dark:text-[#9A9187] leading-snug">
+                    Set task urgency automatically on creation
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#9B3338] dark:text-[#FF8A8A]">
+                    !high / !urgent / !p1
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#8C5A14] dark:text-[#F3B755]">
+                    !med / !p2
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#236940] dark:text-[#74D69B]">
+                    !low / !p3
+                  </kbd>
+                </div>
+              </div>
+
+              <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
+                    Category Hashtags
+                  </div>
+                  <div className="text-[11px] text-[#7A7269] dark:text-[#9A9187] leading-snug">
+                    Assign color-coded categories inline
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#9A4E28] dark:text-[#E28E64]">
+                    #work
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#564385] dark:text-[#C5B7E8]">
+                    #personal
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#2D6A46] dark:text-[#74C997]">
+                    #health
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#876015] dark:text-[#E8BA55]">
+                    #finance
+                  </kbd>
+                </div>
+              </div>
+
+              <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
+                    Recurrence Cadence
+                  </div>
+                  <div className="text-[11px] text-[#7A7269] dark:text-[#9A9187] leading-snug">
+                    Auto-regenerate tasks when marked completed
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#2F2B28] dark:text-[#EDE8E1]">
+                    @daily
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#2F2B28] dark:text-[#EDE8E1]">
+                    @weekly
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] rounded text-[#2F2B28] dark:text-[#EDE8E1]">
+                    #monthly
+                  </kbd>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Categories Grid */}
           <div className="space-y-4">
             {SHORTCUT_CATEGORIES.map((category) => {
@@ -125,10 +203,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
               );
               return (
                 <div key={category} className="space-y-2">
-                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#8C7A6B] px-1">
+                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#8C7A6B] dark:text-[#B5ADA3] px-1">
                     {category}
                   </h3>
-                  <div className="bg-white border border-[#E8E2D8] rounded-xl divide-y divide-[#F2ECE3]">
+                  <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl divide-y divide-[#F2ECE3] dark:divide-[#332D28]">
                     {items.map((item) => (
                       <div
                         key={item.id}
@@ -136,10 +214,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
                         className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#2F2B28]">
+                          <div className="text-xs font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
                             {item.label}
                           </div>
-                          <div className="text-[11px] text-[#7A7269] leading-snug">
+                          <div className="text-[11px] text-[#7A7269] dark:text-[#9A9187] leading-snug">
                             {item.description}
                           </div>
                         </div>
@@ -149,11 +227,11 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
                             {item.keys.map((k, idx) => (
                               <React.Fragment key={k}>
                                 {idx > 0 && (
-                                  <span className="text-[10px] font-bold text-[#9C948B]">
+                                  <span className="text-[10px] font-bold text-[#9C948B] dark:text-[#7A7269]">
                                     +
                                   </span>
                                 )}
-                                <kbd className="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold bg-[#FAF6F0] border border-[#DCD3C6] border-b-2 rounded-md text-[#2F2B28] shadow-2xs tabular-nums">
+                                <kbd className="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold bg-[#FAF6F0] dark:bg-[#2D2823] border border-[#DCD3C6] dark:border-[#443E38] border-b-2 rounded-md text-[#2F2B28] dark:text-[#EDE8E1] shadow-2xs tabular-nums">
                                   {k}
                                 </kbd>
                               </React.Fragment>
@@ -161,16 +239,16 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
                           </span>
 
                           {item.macKeys && (
-                            <span className="inline-flex items-center gap-1 text-[10px] text-[#8A8279]">
+                            <span className="inline-flex items-center gap-1 text-[10px] text-[#8A8279] dark:text-[#9A9187]">
                               <span>or</span>
                               {item.macKeys.map((mk, idx) => (
                                 <React.Fragment key={mk}>
                                   {idx > 0 && (
-                                    <span className="text-[10px] font-bold text-[#9C948B]">
+                                    <span className="text-[10px] font-bold text-[#9C948B] dark:text-[#7A7269]">
                                       +
                                     </span>
                                   )}
-                                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F4EFE6] border border-[#DDD4C6] rounded text-[#4A433C]">
+                                  <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-[#F4EFE6] dark:bg-[#2D2823] border border-[#DDD4C6] dark:border-[#443E38] rounded text-[#4A433C] dark:text-[#D5CFC7]">
                                     {mk}
                                   </kbd>
                                 </React.Fragment>
@@ -188,10 +266,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="bg-[#F4EFE6] px-4 sm:px-5 py-2.5 border-t border-[#E2D9CC] flex items-center justify-between gap-2 shrink-0">
-          <span className="text-[11px] font-semibold text-[#7A7269]">
+        <div className="bg-[#F4EFE6] dark:bg-[#25211D] px-4 sm:px-5 py-2.5 border-t border-[#E2D9CC] dark:border-[#38332E] flex items-center justify-between gap-2 shrink-0">
+          <span className="text-[11px] font-semibold text-[#7A7269] dark:text-[#A8A199]">
             Tip: Press{' '}
-            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-white border border-[#D8CFC2] rounded text-[#2F2B28]">
+            <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-white dark:bg-[#2D2823] border border-[#D8CFC2] dark:border-[#443E38] rounded text-[#2F2B28] dark:text-[#EDE8E1]">
               ?
             </kbd>{' '}
             anytime when not typing to toggle this guide.
@@ -199,7 +277,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#2F2B28] hover:bg-[#433E3A] text-white transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#2F2B28] dark:bg-[#FAF7F2] hover:bg-[#433E3A] dark:hover:bg-[#EAE4DC] text-white dark:text-[#1E1B18] transition-colors cursor-pointer"
           >
             Got it
           </button>
