@@ -3,6 +3,7 @@ import {
   DayColumn,
   DetailedTask,
   PagePath,
+  Priority,
   RecurringInterval,
   TaskCategory,
   ThemeId,
@@ -42,7 +43,8 @@ export interface SharedDashboardPageProps {
     dayId: string,
     text: string,
     category?: TaskCategory,
-    recurring?: RecurringInterval
+    recurring?: RecurringInterval,
+    priority?: Priority
   ) => void;
   onUpdateDailyTaskNotes: (dayId: string, taskId: string, notes: string) => void;
   onReorderOrMoveDailyTask: (activeTaskId: string, overId: string) => void;

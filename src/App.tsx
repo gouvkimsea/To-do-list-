@@ -22,6 +22,7 @@ import {
   DetailedTask,
   PagePath,
   PAGE_ROUTES,
+  Priority,
   TaskCategory,
   ThemeId,
   THEMES,
@@ -1021,12 +1022,14 @@ export default function App() {
       dayId: string,
       rawText: string,
       category?: TaskCategory,
-      recurring?: RecurringInterval
+      recurring?: RecurringInterval,
+      priority?: Priority
     ) => {
       const { nextColumns, nextDetailedTasks, addedTask } =
         addQuickTaskToDayColumn(columns, detailedTasks, dayId, rawText, {
           category,
           recurring,
+          priority,
         });
       if (!addedTask) return;
       setBothTaskStates(nextColumns, nextDetailedTasks);

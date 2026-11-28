@@ -1181,11 +1181,13 @@ export interface QuickAddTaskOptions {
 export function parseQuickTaskTag(
   rawText: string,
   fallbackCategory?: TaskCategory,
-  fallbackRecurring?: RecurringInterval
+  fallbackRecurring?: RecurringInterval,
+  fallbackPriority?: Priority
 ): {
   cleanText: string;
   category: TaskCategory | undefined;
   recurring: RecurringInterval | undefined;
+  priority: Priority | undefined;
   hadInlineTag: boolean;
 } {
   const sanitized = sanitizeTaskText(rawText).trim();
@@ -1194,12 +1196,14 @@ export function parseQuickTaskTag(
       cleanText: '',
       category: fallbackCategory,
       recurring: fallbackRecurring ?? 'none',
+      priority: fallbackPriority,
       hadInlineTag: false,
     };
   }
 
   let detectedCategory: TaskCategory | undefined;
   let detectedRecurring: RecurringInterval | undefined;
+  let detectedPriority: Priority | undefined;
 
   let stripped = sanitized.replace(
     /(?:^|\s)(?:#|@|repeat:)(daily|weekly|monthly)\b/gi,
@@ -1207,6 +1211,30 @@ export function parseQuickTaskTag(
       const lower = intervalWord.toLowerCase();
       if (lower === 'daily' || lower === 'weekly' || lower === 'monthly') {
         detectedRecurring = lower;
+      }
+      return ' ';
+    }
+  );
+
+  stripped = stripped.replace(
+    /(?:^|\s)(?:!|#|priority:)(high|urgent|important|p1|med|medium|p2|low|p3)\b/gi,
+    (_match, priorityWord: string) => {
+      const lower = priorityWord.toLowerCase();
+      if (
+        lower === 'high' ||
+        lower === 'urgent' ||
+        lower === 'important' ||
+        lower === 'p1'
+      ) {
+        detectedPriority = 'High';
+      } else if (
+        lower === 'med' ||
+        lower === 'medium' ||
+        lower === 'p2'
+      ) {
+        detectedPriority = 'Med';
+      } else if (lower === 'low' || lower === 'p3') {
+        detectedPriority = 'Low';
       }
       return ' ';
     }
@@ -1227,12 +1255,15 @@ export function parseQuickTaskTag(
     .replace(/\s+/g, ' ')
     .trim();
 
-  const hadInlineTag = Boolean(detectedCategory || detectedRecurring);
+  const hadInlineTag = Boolean(
+    detectedCategory || detectedRecurring || detectedPriority
+  );
 
   return {
     cleanText: stripped.length > 0 ? stripped : sanitized,
     category: detectedCategory ?? fallbackCategory,
     recurring: detectedRecurring ?? fallbackRecurring ?? 'none',
+    priority: detectedPriority ?? fallbackPriority,
     hadInlineTag,
   };
 }
@@ -1251,7 +1282,8 @@ export function addQuickTaskToDayColumn(
   const parsedTag = parseQuickTaskTag(
     rawText,
     options?.category,
-    options?.recurring
+    options?.recurring,
+    options?.priority
   );
   const cleanText = parsedTag.cleanText;
   if (!cleanText || cleanText === '—') {
@@ -1277,6 +1309,8 @@ export function addQuickTaskToDayColumn(
 
   const resolvedRecurring =
     parsedTag.recurring ?? options?.recurring ?? 'none';
+  const resolvedPriority =
+    parsedTag.priority ?? options?.priority ?? 'Med';
 
   let addedTask: DailyTask | null = null;
   let updatedDailyTaskId: string | null = null;
@@ -1292,7 +1326,7 @@ export function addQuickTaskToDayColumn(
           text: cleanText,
           completed: false,
           status: 'To Do',
-          priority: options?.priority ?? 'Med',
+          priority: resolvedPriority,
           category: parsedTag.category ?? (task.category || 'Work'),
           notes: '',
           recurring: resolvedRecurring,
@@ -1321,7 +1355,7 @@ export function addQuickTaskToDayColumn(
       text: cleanText,
       completed: false,
       status: 'To Do',
-      priority: options?.priority ?? 'Med',
+      priority: resolvedPriority,
       category: parsedTag.category ?? 'Work',
       notes: '',
       recurring: resolvedRecurring,

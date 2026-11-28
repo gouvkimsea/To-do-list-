@@ -61,6 +61,7 @@ import {
   countTasksByCategory,
   countWeekTasksByCompletion,
   cycleCategory,
+  cyclePriority,
   cycleRecurringInterval,
   filterDayColumnsByCategory,
   filterDayColumnsByKeyword,
@@ -104,7 +105,8 @@ interface InteractiveDashboardProps {
     dayId: string,
     text: string,
     category?: TaskCategory,
-    recurring?: RecurringInterval
+    recurring?: RecurringInterval,
+    priority?: Priority
   ) => void;
   onUpdateDailyTaskNotes?: (dayId: string, taskId: string, notes: string) => void;
   enableTaskNotes?: boolean;
@@ -933,6 +935,9 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   const [quickAddRecurring, setQuickAddRecurring] = useState<
     Record<string, RecurringInterval>
   >({});
+  const [quickAddPriorities, setQuickAddPriorities] = useState<
+    Record<string, Priority>
+  >({});
   const [bulkMenuOpen, setBulkMenuOpen] = useState<boolean>(false);
   const bulkMenuRef = useRef<HTMLDivElement>(null);
 
@@ -946,6 +951,16 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
       return {
         ...prev,
         [dayId]: cycleCategory(current),
+      };
+    });
+  };
+
+  const handleCycleQuickAddPriority = (dayId: string) => {
+    setQuickAddPriorities((prev) => {
+      const current = prev[dayId] ?? 'Med';
+      return {
+        ...prev,
+        [dayId]: cyclePriority(current),
       };
     });
   };
@@ -966,13 +981,15 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
     if (!cleanText || cleanText === '—') return;
     const selectedCategory = quickAddCategories[dayId] ?? 'Work';
     const selectedRecurring = quickAddRecurring[dayId] ?? 'none';
+    const selectedPriority = quickAddPriorities[dayId] ?? 'Med';
 
     if (onQuickAddDailyTask) {
       onQuickAddDailyTask(
         dayId,
         cleanText,
         selectedCategory,
-        selectedRecurring
+        selectedRecurring,
+        selectedPriority
       );
     } else {
       const targetColumn = columns.find((c) => c.id === dayId);
@@ -2145,6 +2162,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                       placeholder={
                         compact ? 'Add task…' : 'Add task… (Enter)'
                       }
+                      title="Press Enter to add. Shortcuts: !high, !med, !low, !urgent, !p1, #work, @daily"
                       autoCapitalize="sentences"
                       autoCorrect="on"
                       enterKeyHint="done"
@@ -2221,6 +2239,38 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                           }}
                         >
                           {quickCat}
+                        </button>
+                      );
+                    })()}
+                    {(() => {
+                      const quickPri = quickAddPriorities[col.id] ?? 'Med';
+                      const priStyle = PRIORITY_PILL_STYLES[quickPri];
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => handleCycleQuickAddPriority(col.id)}
+                          aria-label={`New ${col.dayName} priority: ${quickPri} (${instancePrefix}). Click to cycle.`}
+                          data-testid={`${instancePrefix}-quick-add-priority-${col.id}`}
+                          data-priority-badge={quickPri}
+                          data-priority-pill={quickPri}
+                          title={`Priority: ${quickPri} (click to cycle, or type !high, !med, !low)`}
+                          className={`rounded font-bold tracking-tight shrink-0 leading-none border transition-transform active:scale-95 cursor-pointer whitespace-nowrap ${
+                            compact
+                              ? 'px-1 py-0.5 text-[7px]'
+                              : 'px-1.5 py-0.5 text-[8.5px]'
+                          }`}
+                          style={{
+                            backgroundColor: priStyle.bg,
+                            color: priStyle.text,
+                            borderColor:
+                              quickPri === 'High'
+                                ? '#ECA8A8'
+                                : quickPri === 'Med'
+                                ? '#F7D69B'
+                                : '#A9DCBA',
+                          }}
+                        >
+                          {quickPri}
                         </button>
                       );
                     })()}

@@ -1364,6 +1364,110 @@ test('addQuickTaskToDayColumn populates or appends task with recurrence cadence 
   assert.equal(res2.addedTask?.recurring, 'weekly');
 });
 
+test('parseQuickTaskTag detects inline priority shortcuts (!high, !med, !low, !urgent, !important, !p1, !p2, !p3, priority:high) alongside category and recurrence', () => {
+  // 1. Basic exclamation shortcuts
+  const pHigh = parseQuickTaskTag('Submit tax documents !high');
+  assert.equal(pHigh.cleanText, 'Submit tax documents');
+  assert.equal(pHigh.priority, 'High');
+  assert.equal(pHigh.hadInlineTag, true);
+
+  const pMed = parseQuickTaskTag('Schedule team sync !med');
+  assert.equal(pMed.cleanText, 'Schedule team sync');
+  assert.equal(pMed.priority, 'Med');
+  assert.equal(pMed.hadInlineTag, true);
+
+  const pLow = parseQuickTaskTag('Organize bookmark folder !low');
+  assert.equal(pLow.cleanText, 'Organize bookmark folder');
+  assert.equal(pLow.priority, 'Low');
+  assert.equal(pLow.hadInlineTag, true);
+
+  // 2. Urgent and important synonyms
+  const pUrgent = parseQuickTaskTag('Fix production database outage !urgent');
+  assert.equal(pUrgent.cleanText, 'Fix production database outage');
+  assert.equal(pUrgent.priority, 'High');
+
+  const pImportant = parseQuickTaskTag('Renew server SSL certificate !important');
+  assert.equal(pImportant.cleanText, 'Renew server SSL certificate');
+  assert.equal(pImportant.priority, 'High');
+
+  // 3. P1 / P2 / P3 shortcuts
+  const p1 = parseQuickTaskTag('Deploy security hotfix !p1');
+  assert.equal(p1.cleanText, 'Deploy security hotfix');
+  assert.equal(p1.priority, 'High');
+
+  const p2 = parseQuickTaskTag('Update API documentation !p2');
+  assert.equal(p2.cleanText, 'Update API documentation');
+  assert.equal(p2.priority, 'Med');
+
+  const p3 = parseQuickTaskTag('Audit unused CSS classes !p3');
+  assert.equal(p3.cleanText, 'Audit unused CSS classes');
+  assert.equal(p3.priority, 'Low');
+
+  // 4. priority: syntax
+  const pPrefix = parseQuickTaskTag('Archive old sprint logs priority:low');
+  assert.equal(pPrefix.cleanText, 'Archive old sprint logs');
+  assert.equal(pPrefix.priority, 'Low');
+
+  // 5. Combined: text + category + priority + recurring in any order
+  const pCombined = parseQuickTaskTag(
+    'Ship v2.0 release candidate #work !urgent @weekly'
+  );
+  assert.equal(pCombined.cleanText, 'Ship v2.0 release candidate');
+  assert.equal(pCombined.category, 'Work');
+  assert.equal(pCombined.priority, 'High');
+  assert.equal(pCombined.recurring, 'weekly');
+  assert.equal(pCombined.hadInlineTag, true);
+
+  // 6. Plain text preserves fallback priority
+  const pFallback = parseQuickTaskTag('General task', 'Personal', 'none', 'Low');
+  assert.equal(pFallback.cleanText, 'General task');
+  assert.equal(pFallback.category, 'Personal');
+  assert.equal(pFallback.priority, 'Low');
+  assert.equal(pFallback.hadInlineTag, false);
+});
+
+test('addQuickTaskToDayColumn resolves inline priority shortcuts and synchronizes with detailed tasks', () => {
+  const columns = createInitialWeekColumns();
+  const detailed = createInitialDetailedTasks();
+
+  // 1. Add task with !high inline tag
+  const resHigh = addQuickTaskToDayColumn(
+    columns,
+    detailed,
+    'mon',
+    'Emergency server maintenance !high #work'
+  );
+  assert.ok(resHigh.addedTask);
+  assert.equal(resHigh.addedTask.text, 'Emergency server maintenance');
+  assert.equal(resHigh.addedTask.priority, 'High');
+  assert.equal(resHigh.addedTask.category, 'Work');
+
+  // 2. Inline priority overrides options default
+  const resOverride = addQuickTaskToDayColumn(
+    resHigh.nextColumns,
+    resHigh.nextDetailedTasks,
+    'tue',
+    'Critical customer escalations !p1',
+    { priority: 'Low' }
+  );
+  assert.ok(resOverride.addedTask);
+  assert.equal(resOverride.addedTask.text, 'Critical customer escalations');
+  assert.equal(resOverride.addedTask.priority, 'High');
+
+  // 3. Explicit options.priority used when no inline priority tag is provided
+  const resOptions = addQuickTaskToDayColumn(
+    resOverride.nextColumns,
+    resOverride.nextDetailedTasks,
+    'wed',
+    'Draft weekly recap',
+    { priority: 'Low', category: 'Growth' }
+  );
+  assert.ok(resOptions.addedTask);
+  assert.equal(resOptions.addedTask.text, 'Draft weekly recap');
+  assert.equal(resOptions.addedTask.priority, 'Low');
+  assert.equal(resOptions.addedTask.category, 'Growth');
+});
+
 test('regenerateRecurringTask automatically creates pending task in next column for daily recurrence and wraps Sunday to Monday', () => {
   const columns = createInitialWeekColumns();
 

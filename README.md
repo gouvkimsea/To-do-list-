@@ -20,7 +20,12 @@ A production-ready, interactive, and self-saving Weekly, Monthly, and Yearly To-
   - Integrated Pomodoro focus timer (25 min focus, 5 min short break) with sound cues.
   - Multi-level undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
   - Native drag-and-drop task reordering between days using `@dnd-kit`.
-  - Recurrence engine (`@daily`, `@weekly`, `#monthly`) that auto-regenerates completed recurring tasks.
+  - Smart Quick-Add with inline syntax shortcuts:
+    - Priority shortcuts: `!high`, `!med`, `!low`, `!urgent`, `!important`, `!p1`, `!p2`, `!p3`, `priority:high`
+    - Recurrence shortcuts: `@daily`, `@weekly`, `#monthly`, `repeat:weekly`
+    - Category tag shortcuts: `#work`, `#personal`, `#health`, `#finance`, `#home`, `#growth`
+  - Recurrence engine that auto-regenerates completed recurring tasks across days with Sunday-to-Monday week wrap.
+  - Interactive quick-add row with one-click Category, Priority, and Recurrence cycling buttons.
   - Optional Web Audio completion bell with mute toggle.
 - **Offline & Self-Saving**: Instant `localStorage` auto-persistence with graceful corrupted-data recovery and built-in ErrorBoundary.
 - **Export & Backup**: One-click CSV spreadsheet export and standalone offline HTML export.
@@ -60,7 +65,7 @@ Starts the local development server at `http://localhost:3000`.
 npm test
 ```
 
-Runs the test suite (107 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, and CSV exports.
+Runs the test suite (109 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, inline priority shortcuts, and CSV exports.
 
 ### Typecheck & Linting
 
