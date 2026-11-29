@@ -21,6 +21,7 @@ import {
   addGoalTask,
   deleteGoalTask,
   deleteDailyTask,
+  toggleDayCompletion,
   clearWeekTasks,
   formatWeekRangeFromDate,
   formatMonthYearFromDate,
@@ -269,11 +270,11 @@ test('isSpeechRecognitionSupported correctly checks window constructor existence
   assert.equal(isSpeechRecognitionSupported(undefined), false);
   assert.equal(isSpeechRecognitionSupported({}), false);
   assert.equal(
-    isSpeechRecognitionSupported({ SpeechRecognition: class {} }),
+    isSpeechRecognitionSupported({ SpeechRecognition: class { } }),
     true
   );
   assert.equal(
-    isSpeechRecognitionSupported({ webkitSpeechRecognition: class {} }),
+    isSpeechRecognitionSupported({ webkitSpeechRecognition: class { } }),
     true
   );
 });
@@ -2123,6 +2124,31 @@ test('deleteDailyTask removes the specified task, compacts remaining tasks, and 
 
   // Other days remain untouched
   assert.deepEqual(updated[1], columns[1]);
+});
+
+test('toggleDayCompletion marks all unfinished tasks done and reopens when all are already done', () => {
+  const columns = createInitialWeekColumns();
+  // Tuesday has pending tasks initially
+  const markAll = toggleDayCompletion(columns, 'tue');
+  assert.equal(markAll.markedDone, true);
+  assert.ok(markAll.changedCount > 0);
+  assert.equal(
+    markAll.columns[1].tasks
+      .filter((t) => t.text.trim().length > 0)
+      .every((t) => t.completed && t.status === 'Done'),
+    true
+  );
+
+  // Toggling again reopens all active tasks in Tuesday
+  const reopen = toggleDayCompletion(markAll.columns, 'tue');
+  assert.equal(reopen.markedDone, false);
+  assert.ok(reopen.changedCount > 0);
+  assert.equal(
+    reopen.columns[1].tasks
+      .filter((t) => t.text.trim().length > 0)
+      .every((t) => !t.completed && t.status === 'To Do'),
+    true
+  );
 });
 
 

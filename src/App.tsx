@@ -43,6 +43,7 @@ import {
   addGoalTask,
   deleteGoalTask,
   deleteDailyTask,
+  toggleDayCompletion,
   clearDetailedTasksByCompletion,
   formatWeekRangeFromDate,
   shouldTriggerDayCompleteConfetti,
@@ -1377,6 +1378,23 @@ export default function App() {
     setColumns((prev) => deleteDailyTask(prev, dayId, taskId));
   };
 
+  const handleToggleDayCompletion = (dayId: string) => {
+    const result = toggleDayCompletion(columns, dayId);
+    if (result.changedCount > 0) {
+      setColumns(result.columns);
+      if (result.markedDone) {
+        playTaskCompletionDing();
+        triggerSubtleDayConfetti();
+      }
+      const dayLabel = columns.find((c) => c.id === dayId)?.dayName || 'Day';
+      handleExplicitSave(
+        result.markedDone
+          ? `Marked all ${dayLabel} tasks done`
+          : `Reopened ${dayLabel} tasks`
+      );
+    }
+  };
+
   const handleExportCsv = () => {
     const csvContent = generateCsvExport(columns);
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -1498,6 +1516,7 @@ export default function App() {
     onAddGoalTask: handleAddGoalTask,
     onDeleteGoalTask: handleDeleteGoalTask,
     onDeleteDailyTask: handleDeleteDailyTask,
+    onToggleDayCompletion: handleToggleDayCompletion,
     onExportCsv: handleExportCsv,
     onExportJsonBackup: handleExportJsonBackup,
     onImportJsonBackup: handleImportJsonBackup,

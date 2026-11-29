@@ -377,6 +377,10 @@ test('PomodoroTimer updates browser tab title and InteractiveDashboard supports 
     dashboardContent.includes('-delete-task-'),
     'InteractiveDashboard must render individual daily task delete buttons'
   );
+  assert.ok(
+    dashboardContent.includes('-toggle-day-'),
+    'InteractiveDashboard must render Mark Day Done / Reopen Day button on day headers'
+  );
 });
 
 

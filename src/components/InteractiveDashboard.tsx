@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   RotateCcw,
   Check,
+  CheckCheck,
   Search,
   X,
   GripVertical,
@@ -140,6 +141,7 @@ interface InteractiveDashboardProps {
   onArchiveCompletedTasks?: () => void;
   onArchiveSingleDailyTask?: (dayId: string, taskId: string) => void;
   onDeleteDailyTask?: (dayId: string, taskId: string) => void;
+  onToggleDayCompletion?: (dayId: string) => void;
   onOpenArchiveModal?: () => void;
 }
 
@@ -950,6 +952,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   onArchiveCompletedTasks,
   onArchiveSingleDailyTask,
   onDeleteDailyTask,
+  onToggleDayCompletion,
   onOpenArchiveModal,
 }) => {
   const theme = THEMES[activeTheme];
@@ -2168,21 +2171,48 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                       </div>
                     </div>
 
-                    {isTargetColumn ? (
-                      <span className="bg-[#B86B43] text-white font-bold rounded-full text-[8px] sm:text-[9px] px-2 py-0.5 tracking-wider uppercase shrink-0 animate-pulse">
-                        MOVE HERE
-                      </span>
-                    ) : col.isToday ? (
-                      <span
-                        className={`bg-[#647F5E] text-white font-bold rounded-full tracking-wider uppercase shrink-0 ${
-                          compact
-                            ? 'text-[7px] px-1.5 py-0.5'
-                            : 'text-[9px] px-2 py-0.5'
-                        }`}
-                      >
-                        TODAY
-                      </span>
-                    ) : null}
+                    <div className="flex items-center gap-1 shrink-0">
+                      {isTargetColumn ? (
+                        <span className="bg-[#B86B43] text-white font-bold rounded-full text-[8px] sm:text-[9px] px-2 py-0.5 tracking-wider uppercase shrink-0 animate-pulse">
+                          MOVE HERE
+                        </span>
+                      ) : col.isToday ? (
+                        <span
+                          className={`bg-[#647F5E] text-white font-bold rounded-full tracking-wider uppercase shrink-0 ${
+                            compact
+                              ? 'text-[7px] px-1.5 py-0.5'
+                              : 'text-[9px] px-2 py-0.5'
+                          }`}
+                        >
+                          TODAY
+                        </span>
+                      ) : null}
+
+                      {!compact && onToggleDayCompletion && progress.total > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => onToggleDayCompletion(col.id)}
+                          data-testid={`${instancePrefix}-toggle-day-${col.id}`}
+                          aria-label={
+                            progress.completed === progress.total
+                              ? `Reopen all ${col.dayName} tasks`
+                              : `Mark all ${col.dayName} tasks done`
+                          }
+                          title={
+                            progress.completed === progress.total
+                              ? 'Reopen day tasks'
+                              : 'Mark all day tasks done'
+                          }
+                          className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                            progress.completed === progress.total
+                              ? 'bg-[#2D6E48] text-white hover:bg-[#235739]'
+                              : 'bg-white/60 hover:bg-white text-[#3B3530]'
+                          }`}
+                        >
+                          <CheckCheck className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {/* Task Rows */}

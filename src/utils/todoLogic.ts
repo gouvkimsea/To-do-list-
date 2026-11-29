@@ -1552,6 +1552,50 @@ export function deleteDailyTask(
   });
 }
 
+export function toggleDayCompletion(
+  columns: DayColumn[],
+  dayId: string
+): { columns: DayColumn[]; markedDone: boolean; changedCount: number } {
+  const targetCol = columns.find((c) => c.id === dayId);
+  if (!targetCol) {
+    return { columns, markedDone: false, changedCount: 0 };
+  }
+
+  const activeTasks = targetCol.tasks.filter(
+    (t) => t.text.trim().length > 0 && t.text.trim() !== '—'
+  );
+  if (activeTasks.length === 0) {
+    return { columns, markedDone: false, changedCount: 0 };
+  }
+
+  const hasPending = activeTasks.some((t) => !t.completed);
+  const nextCompleted = hasPending;
+  let changedCount = 0;
+
+  const nextColumns = columns.map((col) => {
+    if (col.id !== dayId) return col;
+    return {
+      ...col,
+      tasks: col.tasks.map((t) => {
+        const isActive = t.text.trim().length > 0 && t.text.trim() !== '—';
+        if (!isActive || t.completed === nextCompleted) return t;
+        changedCount += 1;
+        return {
+          ...t,
+          completed: nextCompleted,
+          status: nextCompleted ? ('Done' as TaskStatus) : ('To Do' as TaskStatus),
+        };
+      }),
+    };
+  });
+
+  return {
+    columns: nextColumns,
+    markedDone: nextCompleted,
+    changedCount,
+  };
+}
+
 export function updateDailyTaskNotes(
   columns: DayColumn[],
   dayId: string,
