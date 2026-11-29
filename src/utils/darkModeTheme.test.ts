@@ -446,6 +446,14 @@ test('ArchiveModal exposes category filter pills and InteractiveDashboard suppor
     chartContent.includes('trends-priority-breakdown'),
     'WeeklyProgressTrendsChart must render trends-priority-breakdown strip'
   );
+  assert.ok(
+    chartContent.includes('trends-top-day-badge'),
+    'WeeklyProgressTrendsChart must display Top Day productive day badge'
+  );
+  assert.ok(
+    dashboardContent.includes('-clear-done-btn'),
+    'InteractiveDashboard must expose Clear Done button in Month/Year goal views'
+  );
 });
 
 

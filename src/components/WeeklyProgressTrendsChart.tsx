@@ -18,6 +18,7 @@ import {
   buildCategoryBreakdown,
   buildPriorityBreakdown,
   buildWeeklyProgressTrends,
+  findMostProductiveDay,
 } from '../utils/todoLogic';
 
 const PRIORITY_BADGE_STYLES: Record<Priority, { bg: string; text: string }> = {
@@ -50,6 +51,11 @@ export const WeeklyProgressTrendsChart: React.FC<
 
   const priorityBreakdown = useMemo(
     () => buildPriorityBreakdown(columns),
+    [columns]
+  );
+
+  const mostProductiveDay = useMemo(
+    () => findMostProductiveDay(columns),
     [columns]
   );
 
@@ -98,6 +104,15 @@ export const WeeklyProgressTrendsChart: React.FC<
               </span>
             )}
           </div>
+
+          {mostProductiveDay && (
+            <div
+              data-testid="trends-top-day-badge"
+              className="bg-[#E3F1E6] dark:bg-[#1B2F21] border border-[#B8DEC0] dark:border-[#274830] rounded-full px-3 py-1 text-[11px] font-bold text-[#265D36] dark:text-[#74D69B] tabular-nums"
+            >
+              Top Day: {mostProductiveDay.dayName} ({mostProductiveDay.completed}/{mostProductiveDay.total})
+            </div>
+          )}
 
           <div
             className="inline-flex items-center bg-[#EFECE6] dark:bg-[#2B2622] p-0.5 rounded-full border border-[#E4DDD3] dark:border-[#38332E]"

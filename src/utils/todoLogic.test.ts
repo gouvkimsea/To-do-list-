@@ -46,6 +46,7 @@ import {
   buildWeeklyProgressTrends,
   buildCategoryBreakdown,
   buildPriorityBreakdown,
+  findMostProductiveDay,
   countWeekTasksByCompletion,
   clearCompletedWeekTasks,
   clearPendingWeekTasks,
@@ -2265,6 +2266,16 @@ test('buildPriorityBreakdown aggregates active weekly tasks in High->Med->Low or
       Math.round((item.completed / item.total) * 100)
     );
   }
+});
+
+test('findMostProductiveDay returns the highest-completion day or null when none completed', () => {
+  const columns = createInitialWeekColumns();
+  const top = findMostProductiveDay(columns);
+  assert.ok(top, 'Initial columns should have a top productive day');
+  assert.ok(top && top.completed > 0);
+
+  const emptyTop = findMostProductiveDay([]);
+  assert.equal(emptyTop, null);
 });
 
 

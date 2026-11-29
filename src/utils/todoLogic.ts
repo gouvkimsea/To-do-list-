@@ -3335,6 +3335,41 @@ export function buildPriorityBreakdown(
     });
 }
 
+export interface ProductiveDaySummary {
+  dayName: string;
+  dateLabel: string;
+  completed: number;
+  total: number;
+  percentage: number;
+}
+
+export function findMostProductiveDay(
+  columns: DayColumn[]
+): ProductiveDaySummary | null {
+  let best: ProductiveDaySummary | null = null;
+
+  for (const col of columns) {
+    const stats = calculateDayProgress(col.tasks);
+    if (stats.completed === 0) continue;
+
+    if (
+      !best ||
+      stats.completed > best.completed ||
+      (stats.completed === best.completed && stats.percentage > best.percentage)
+    ) {
+      best = {
+        dayName: col.dayName,
+        dateLabel: col.dateLabel,
+        completed: stats.completed,
+        total: stats.total,
+        percentage: stats.percentage,
+      };
+    }
+  }
+
+  return best;
+}
+
 export function sanitizeTaskText(raw: string, maxLength = 240): string {
   if (typeof raw !== 'string') return '';
   return raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, maxLength);

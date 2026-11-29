@@ -1264,6 +1264,16 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
             <span className="text-xs font-bold text-[#5A534C] dark:text-[#B5ADA3] tabular-nums">
               {pct}% · {completedCount} of {totalCount}
             </span>
+            {completedCount > 0 && onClearCompletedTasks && (
+              <button
+                type="button"
+                onClick={onClearCompletedTasks}
+                data-testid={`${instancePrefix}-${mode}-clear-done-btn`}
+                className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#DFECE0] dark:bg-[#1B3023] text-[#2D6E48] dark:text-[#88D9A4] hover:opacity-85 transition-opacity cursor-pointer whitespace-nowrap"
+              >
+                Clear Done ({completedCount})
+              </button>
+            )}
           </div>
         </div>
 
