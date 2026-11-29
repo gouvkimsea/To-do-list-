@@ -383,5 +383,24 @@ test('PomodoroTimer updates browser tab title and InteractiveDashboard supports 
   );
 });
 
+test('WeeklyProgressTrendsChart renders category breakdown pill strip with theme-aware badges', () => {
+  const chartContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/WeeklyProgressTrendsChart.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    chartContent.includes('buildCategoryBreakdown'),
+    'WeeklyProgressTrendsChart must compute category breakdown'
+  );
+  assert.ok(
+    chartContent.includes('trends-category-breakdown'),
+    'WeeklyProgressTrendsChart must render trends-category-breakdown strip'
+  );
+  assert.ok(
+    chartContent.includes('data-category-badge={item.category}'),
+    'Category breakdown pills must use data-category-badge for dark mode CSS support'
+  );
+});
+
 
 

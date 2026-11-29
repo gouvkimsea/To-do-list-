@@ -3143,6 +3143,40 @@ export function buildWeeklyProgressTrends(
   return [...historicalPoints, currentPoint];
 }
 
+export interface CategoryBreakdownItem {
+  category: TaskCategory;
+  total: number;
+  completed: number;
+  completionRate: number;
+}
+
+export function buildCategoryBreakdown(
+  columns: DayColumn[]
+): CategoryBreakdownItem[] {
+  const counts = new Map<TaskCategory, { total: number; completed: number }>();
+
+  for (const col of columns) {
+    for (const task of col.tasks) {
+      const hasText = task.text.trim().length > 0 && task.text.trim() !== '—';
+      if (!hasText) continue;
+      const cat = task.category || 'Personal';
+      const current = counts.get(cat) ?? { total: 0, completed: 0 };
+      current.total += 1;
+      if (task.completed) current.completed += 1;
+      counts.set(cat, current);
+    }
+  }
+
+  return Array.from(counts.entries())
+    .map(([category, { total, completed }]) => ({
+      category,
+      total,
+      completed,
+      completionRate: total === 0 ? 0 : Math.round((completed / total) * 100),
+    }))
+    .sort((a, b) => b.total - a.total || a.category.localeCompare(b.category));
+}
+
 export function sanitizeTaskText(raw: string, maxLength = 240): string {
   if (typeof raw !== 'string') return '';
   return raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, maxLength);

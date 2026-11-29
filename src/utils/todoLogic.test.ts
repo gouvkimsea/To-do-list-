@@ -38,6 +38,7 @@ import {
   formatTopBarViewContext,
   reorderOrMoveDailyTask,
   buildWeeklyProgressTrends,
+  buildCategoryBreakdown,
   countWeekTasksByCompletion,
   clearCompletedWeekTasks,
   clearPendingWeekTasks,
@@ -2149,6 +2150,24 @@ test('toggleDayCompletion marks all unfinished tasks done and reopens when all a
       .every((t) => !t.completed && t.status === 'To Do'),
     true
   );
+});
+
+test('buildCategoryBreakdown aggregates active weekly tasks by category with completion rates', () => {
+  const columns = createInitialWeekColumns();
+  const breakdown = buildCategoryBreakdown(columns);
+  assert.ok(breakdown.length > 0, 'Should return active category breakdown items');
+  for (const item of breakdown) {
+    assert.ok(item.total > 0);
+    assert.ok(item.completed >= 0 && item.completed <= item.total);
+    assert.equal(
+      item.completionRate,
+      Math.round((item.completed / item.total) * 100)
+    );
+  }
+  // Sorted descending by total count
+  for (let i = 1; i < breakdown.length; i++) {
+    assert.ok(breakdown[i - 1].total >= breakdown[i].total);
+  }
 });
 
 

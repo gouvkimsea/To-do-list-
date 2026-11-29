@@ -10,9 +10,11 @@ import {
   Legend,
 } from 'recharts';
 import {
+  CATEGORY_BADGE_STYLES,
   DayColumn,
   ThemeId,
   THEMES,
+  buildCategoryBreakdown,
   buildWeeklyProgressTrends,
 } from '../utils/todoLogic';
 
@@ -31,6 +33,11 @@ export const WeeklyProgressTrendsChart: React.FC<
   const trendData = useMemo(
     () => buildWeeklyProgressTrends(columns, selectedDate),
     [columns, selectedDate]
+  );
+
+  const categoryBreakdown = useMemo(
+    () => buildCategoryBreakdown(columns),
+    [columns]
   );
 
   const currentWeek = trendData[trendData.length - 1];
@@ -190,6 +197,37 @@ export const WeeklyProgressTrendsChart: React.FC<
           </BarChart>
         </ResponsiveContainer>
       </div>
+
+      {categoryBreakdown.length > 0 && (
+        <div
+          data-testid="trends-category-breakdown"
+          className="mt-4 pt-3.5 border-t border-[#ECE7DF] dark:border-[#38332E] flex flex-wrap items-center gap-2"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A8279] dark:text-[#9A9187] mr-1">
+            This Week by Category:
+          </span>
+          {categoryBreakdown.map((item) => {
+            const badgeStyle = CATEGORY_BADGE_STYLES[item.category];
+            return (
+              <span
+                key={item.category}
+                data-category-badge={item.category}
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border tabular-nums"
+                style={{
+                  backgroundColor: badgeStyle.bg,
+                  color: badgeStyle.text,
+                  borderColor: badgeStyle.border,
+                }}
+              >
+                <span>{item.category}</span>
+                <span className="opacity-80">
+                  {item.completed}/{item.total} ({item.completionRate}%)
+                </span>
+              </span>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
