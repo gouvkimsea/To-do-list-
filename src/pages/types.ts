@@ -69,6 +69,7 @@ export interface SharedDashboardPageProps {
     options?: { category?: TaskCategory; priority?: Priority }
   ) => void;
   onDeleteGoalTask?: (mode: 'month' | 'year', taskId: string) => void;
+  onDeleteDailyTask?: (dayId: string, taskId: string) => void;
   onExportCsv: () => void;
   onExportJsonBackup?: () => void;
   onImportJsonBackup?: (rawJson: string) => boolean;

@@ -373,6 +373,10 @@ test('PomodoroTimer updates browser tab title and InteractiveDashboard supports 
     dashboardContent.includes('-delete-goal-'),
     'InteractiveDashboard must render delete goal action buttons in Month/Year views'
   );
+  assert.ok(
+    dashboardContent.includes('-delete-task-'),
+    'InteractiveDashboard must render individual daily task delete buttons'
+  );
 });
 
 

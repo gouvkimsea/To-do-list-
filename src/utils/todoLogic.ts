@@ -1522,6 +1522,36 @@ export function deleteGoalTask(
   return goals.filter((g) => g.id !== taskId);
 }
 
+export function deleteDailyTask(
+  columns: DayColumn[],
+  dayId: string,
+  taskId: string
+): DayColumn[] {
+  return columns.map((col) => {
+    if (col.id !== dayId) return col;
+    const remaining = col.tasks.filter((t) => t.id !== taskId);
+    if (remaining.length === col.tasks.length) return col;
+
+    const desiredSlots = Math.max(6, col.tasks.length);
+    const nextTasks = [...remaining];
+    while (nextTasks.length < desiredSlots) {
+      nextTasks.push({
+        id: `${col.id}-slot-${nextTasks.length}-${Date.now()}`,
+        text: '',
+        completed: false,
+        priority: 'Med',
+        status: 'To Do',
+        category: 'Personal',
+        notes: '',
+      });
+    }
+    return {
+      ...col,
+      tasks: nextTasks,
+    };
+  });
+}
+
 export function updateDailyTaskNotes(
   columns: DayColumn[],
   dayId: string,

@@ -20,6 +20,7 @@ import {
   createInitialYearlyGoals,
   addGoalTask,
   deleteGoalTask,
+  deleteDailyTask,
   clearWeekTasks,
   formatWeekRangeFromDate,
   formatMonthYearFromDate,
@@ -2108,6 +2109,20 @@ test('deleteGoalTask removes the matching goal and leaves others intact', () => 
   const next = deleteGoalTask(initial, targetId);
   assert.equal(next.length, initial.length - 1);
   assert.equal(next.some((g) => g.id === targetId), false);
+});
+
+test('deleteDailyTask removes the specified task, compacts remaining tasks, and keeps at least 6 slots', () => {
+  const columns = createInitialWeekColumns();
+  const monTasksBefore = columns[0].tasks.length;
+  const targetTaskId = columns[0].tasks[0].id;
+
+  const updated = deleteDailyTask(columns, 'mon', targetTaskId);
+  assert.equal(updated[0].tasks.some((t) => t.id === targetTaskId), false);
+  assert.equal(updated[0].tasks.length, Math.max(6, monTasksBefore));
+  assert.equal(updated[0].tasks[updated[0].tasks.length - 1].text, '');
+
+  // Other days remain untouched
+  assert.deepEqual(updated[1], columns[1]);
 });
 
 
