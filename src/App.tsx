@@ -1833,6 +1833,8 @@ export default function App() {
           activeTheme={activeTheme}
           weekRangeLabel={weekRangeLabel}
           onExportCsv={handleExportCsv}
+          onExportJsonBackup={handleExportJsonBackup}
+          onImportJsonBackup={handleImportJsonBackup}
         />
 
         <MobileNavDrawer

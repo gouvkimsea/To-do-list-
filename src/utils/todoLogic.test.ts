@@ -43,6 +43,7 @@ import {
   escapeHtml,
   sanitizeCsvCell,
   generateCsvExport,
+  generateMarkdownExport,
   generateStandaloneHtmlExport,
   parsePersistedDashboardState,
   isValidDashboardBackup,
@@ -1866,4 +1867,74 @@ test('isValidDashboardBackup and parseDashboardBackup strictly reject non-dashbo
   assert.equal(parsed.columns[0].tasks[0].text, 'Protected user task');
   assert.equal(parsed.activeTheme, 'candy');
 });
+
+test('generateMarkdownExport generates clean Markdown checklist with priorities, categories, and notes', () => {
+  // Empty or invalid columns edge case
+  assert.equal(
+    generateMarkdownExport([]),
+    '# Weekly To-Do List\n\n_No task columns available._'
+  );
+
+  const columns = createInitialWeekColumns();
+  // Customize a task to verify tags and notes
+  columns[0].tasks[0].text = 'Write system design doc';
+  columns[0].tasks[0].completed = true;
+  columns[0].tasks[0].priority = 'High';
+  columns[0].tasks[0].category = 'Work';
+  columns[0].tasks[0].notes = 'Include database schema and cache eviction policy';
+
+  columns[0].tasks[1].text = 'Team retrospective';
+  columns[0].tasks[1].completed = false;
+  columns[0].tasks[1].status = 'In Progress';
+  columns[0].tasks[1].priority = 'Med';
+  columns[0].tasks[1].recurring = 'weekly';
+  columns[0].tasks[1].category = 'Work';
+
+  const md = generateMarkdownExport(columns, 'terracotta', 'Jun 8 - Jun 14, 2026');
+
+  // Verify headers and metadata
+  assert.ok(md.includes('# Weekly To-Do List'), 'Must include main title');
+  assert.ok(md.includes('> **Week**: Jun 8 - Jun 14, 2026'), 'Must include week label');
+  assert.ok(md.includes('> **Theme**: Terracotta'), 'Must include theme name');
+  assert.ok(md.includes('> **Completion**:'), 'Must include completion summary');
+
+  // Verify day section
+  assert.ok(md.includes('## Monday (Jun 8) —'), 'Must include day section with date');
+
+  // Verify task lines
+  assert.ok(
+    md.includes('- [x] Write system design doc `[High]` #work'),
+    'Completed task must format with - [x], priority, and category'
+  );
+  assert.ok(
+    md.includes('  - Notes: Include database schema and cache eviction policy'),
+    'Task notes must be indented beneath task'
+  );
+  assert.ok(
+    md.includes('- [ ] Team retrospective `[Med]` #work @weekly *(In Progress)*'),
+    'In progress task must format with - [ ], recurrence, and status badge'
+  );
+
+  // Verify empty day column fallback
+  const emptyColumns = [
+    {
+      id: 'day-empty',
+      dayName: 'Sunday',
+      dateLabel: 'Jun 14',
+      tasks: [
+        {
+          id: 't-empty',
+          text: '',
+          completed: false,
+          priority: 'Med' as const,
+          status: 'To Do' as const,
+          category: 'Personal' as const,
+        },
+      ],
+    },
+  ];
+  const emptyMd = generateMarkdownExport(emptyColumns, 'neutral', 'Empty Week');
+  assert.ok(emptyMd.includes('- _No tasks scheduled._'), 'Must show empty day fallback');
+});
+
 

@@ -224,4 +224,49 @@ test('Application section pages implement cohesive dark mode classes across card
   }
 });
 
+test('DownloadModal includes Markdown checklist export option with dark mode theme support', () => {
+  const downloadModalPath = path.resolve(process.cwd(), 'src/components/DownloadModal.tsx');
+  const downloadModalContent = fs.readFileSync(downloadModalPath, 'utf8');
+
+  assert.ok(
+    downloadModalContent.includes('4. Markdown Daily Agenda (.md)'),
+    'DownloadModal must include Markdown export card title'
+  );
+  assert.ok(
+    downloadModalContent.includes('generateMarkdownExport'),
+    'DownloadModal must use generateMarkdownExport utility'
+  );
+  assert.ok(
+    downloadModalContent.includes('Download Markdown'),
+    'DownloadModal must have Download Markdown action button'
+  );
+  assert.ok(
+    downloadModalContent.includes('weekly-tasks.md'),
+    'DownloadModal must default export file name to weekly-tasks.md'
+  );
+});
+
+test('WeeklyProgressTrendsChart provides accessible screen-reader summary and zero-task state', () => {
+  const chartPath = path.resolve(process.cwd(), 'src/components/WeeklyProgressTrendsChart.tsx');
+  const chartContent = fs.readFileSync(chartPath, 'utf8');
+
+  assert.ok(
+    chartContent.includes('role="region"'),
+    'WeeklyProgressTrendsChart must declare region role for screen readers'
+  );
+  assert.ok(
+    chartContent.includes('aria-label="4-week task completion trends chart"'),
+    'WeeklyProgressTrendsChart must provide descriptive aria-label'
+  );
+  assert.ok(
+    chartContent.includes('trendsAccessibleSummary'),
+    'WeeklyProgressTrendsChart must calculate accessible text summary'
+  );
+  assert.ok(
+    chartContent.includes('This Week: No tasks scheduled yet (0%)'),
+    'WeeklyProgressTrendsChart must handle zero-task empty state cleanly'
+  );
+});
+
+
 

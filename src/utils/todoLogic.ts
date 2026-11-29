@@ -2861,6 +2861,99 @@ export function generateCsvExport(columns: DayColumn[]): string {
   return rows.join('\n');
 }
 
+export function generateMarkdownExport(
+  columns: DayColumn[],
+  activeTheme: ThemeId = 'terracotta',
+  weekRangeLabel = 'Weekly Tasks'
+): string {
+  if (!columns || columns.length === 0) {
+    return '# Weekly To-Do List\n\n_No task columns available._';
+  }
+
+  const themeName = THEMES[activeTheme]?.name || 'Terracotta';
+  let totalTasks = 0;
+  let completedTasks = 0;
+
+  columns.forEach((col) => {
+    col.tasks.forEach((t) => {
+      const text = t.text ? t.text.trim() : '';
+      if (text.length > 0 && text !== '—') {
+        totalTasks += 1;
+        if (t.completed) completedTasks += 1;
+      }
+    });
+  });
+
+  const overallPercent =
+    totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+  const completionSummary =
+    totalTasks > 0
+      ? `${completedTasks} of ${totalTasks} tasks done (${overallPercent}%)`
+      : '0 tasks planned';
+
+  const lines: string[] = [
+    '# Weekly To-Do List',
+    '',
+    `> **Week**: ${weekRangeLabel}  `,
+    `> **Theme**: ${themeName}  `,
+    `> **Completion**: ${completionSummary}`,
+    '',
+    '---',
+  ];
+
+  columns.forEach((col) => {
+    const validTasks = col.tasks.filter((t) => {
+      const text = t.text ? t.text.trim() : '';
+      return text.length > 0 && text !== '—';
+    });
+
+    const dayCompleted = validTasks.filter((t) => t.completed).length;
+    const dayTotal = validTasks.length;
+    const dayPercent =
+      dayTotal > 0 ? Math.round((dayCompleted / dayTotal) * 100) : 0;
+    const dayProgressLabel = `${dayCompleted}/${dayTotal} completed (${dayPercent}%)`;
+
+    lines.push('');
+    lines.push(`## ${col.dayName} (${col.dateLabel}) — ${dayProgressLabel}`);
+    lines.push('');
+
+    if (validTasks.length === 0) {
+      lines.push('- _No tasks scheduled._');
+      return;
+    }
+
+    validTasks.forEach((t) => {
+      const check = t.completed ? '- [x]' : '- [ ]';
+      const text = t.text.trim();
+      const priorityTag = `\`[${t.priority}]\``;
+      const categoryTag = t.category ? `#${t.category.toLowerCase()}` : '';
+      const recurringTag =
+        t.recurring && t.recurring !== 'none' ? `@${t.recurring}` : '';
+      const statusTag =
+        !t.completed && t.status === 'In Progress' ? '*(In Progress)*' : '';
+
+      const tags = [priorityTag, categoryTag, recurringTag, statusTag]
+        .filter(Boolean)
+        .join(' ');
+
+      lines.push(`${check} ${text} ${tags}`.trimEnd());
+
+      if (t.notes && t.notes.trim().length > 0) {
+        const noteLines = t.notes.trim().split(/\r?\n/);
+        noteLines.forEach((nLine, idx) => {
+          if (idx === 0) {
+            lines.push(`  - Notes: ${nLine}`);
+          } else {
+            lines.push(`    ${nLine}`);
+          }
+        });
+      }
+    });
+  });
+
+  return lines.join('\n');
+}
+
 export function generateStandaloneHtmlExport(
   columns: DayColumn[],
   activeTheme: ThemeId,

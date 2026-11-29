@@ -35,6 +35,15 @@ export const WeeklyProgressTrendsChart: React.FC<
 
   const currentWeek = trendData[trendData.length - 1];
 
+  const trendsAccessibleSummary = useMemo(() => {
+    return `Weekly progress trends over 4 weeks: ${trendData
+      .map(
+        (w) =>
+          `${w.weekLabel} (${w.dateRange}): ${w.completed} of ${w.total} tasks completed (${w.completionRate}%)`
+      )
+      .join('; ')}.`;
+  }, [trendData]);
+
   return (
     <div
       data-testid="weekly-progress-trends-card"
@@ -60,8 +69,14 @@ export const WeeklyProgressTrendsChart: React.FC<
             data-testid="trends-current-ratio"
             className="bg-[#F4EFE6] dark:bg-[#28231E] border border-[#E5DEC9] dark:border-[#38332E] rounded-full px-3 py-1 text-[11px] font-bold text-[#4A433C] dark:text-[#EDE8E1] tabular-nums"
           >
-            This Week: {currentWeek.completed} Done · {currentWeek.pending}{' '}
-            Pending ({currentWeek.completionRate}%)
+            {currentWeek.total === 0 ? (
+              <span>This Week: No tasks scheduled yet (0%)</span>
+            ) : (
+              <span>
+                This Week: {currentWeek.completed} Done · {currentWeek.pending}{' '}
+                Pending ({currentWeek.completionRate}%)
+              </span>
+            )}
           </div>
 
           <div
@@ -96,7 +111,14 @@ export const WeeklyProgressTrendsChart: React.FC<
       </div>
 
       {/* Recharts BarChart */}
-      <div className="w-full h-64 bg-white dark:bg-[#171513] rounded-xl border border-[#ECE7DF] dark:border-[#38332E] p-2 sm:p-4 overflow-hidden min-w-0">
+      <div
+        role="region"
+        aria-label="4-week task completion trends chart"
+        className="w-full h-64 bg-white dark:bg-[#171513] rounded-xl border border-[#ECE7DF] dark:border-[#38332E] p-2 sm:p-4 overflow-hidden min-w-0"
+      >
+        <span className="sr-only" aria-live="polite">
+          {trendsAccessibleSummary}
+        </span>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={trendData}

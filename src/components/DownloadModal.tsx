@@ -8,12 +8,14 @@ import {
   AlertCircle,
   Play,
   Database,
+  FileText,
 } from 'lucide-react';
 import {
   DayColumn,
   ThemeId,
   THEMES,
   generateStandaloneHtmlExport,
+  generateMarkdownExport,
 } from '../utils/todoLogic';
 
 interface DownloadModalProps {
@@ -84,6 +86,26 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     setDownloadedItem('my-tasks.html');
+    setImportError(null);
+  };
+
+  const handleDownloadMarkdown = () => {
+    const mdContent = generateMarkdownExport(
+      columns,
+      activeTheme,
+      weekRangeLabel
+    );
+
+    const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'weekly-tasks.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setDownloadedItem('weekly-tasks.md');
     setImportError(null);
   };
 
@@ -313,6 +335,26 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       </>
                     )}
                   </div>
+                </div>
+
+                <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1] flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#5A524A] dark:text-[#A8A199]" />
+                      <span>4. Markdown Daily Agenda (.md)</span>
+                    </div>
+                    <div className="text-xs text-[#8A8279] dark:text-[#9A9187]">
+                      Clean checklist for Obsidian, Notion, GitHub issues &amp; logbooks
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadMarkdown}
+                    className="bg-[#564385] hover:bg-[#46356E] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download Markdown</span>
+                  </button>
                 </div>
               </div>
             </div>

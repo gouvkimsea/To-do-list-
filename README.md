@@ -28,7 +28,7 @@ A production-ready, interactive, and self-saving Weekly, Monthly, and Yearly To-
   - Interactive quick-add row with one-click Category, Priority, and Recurrence cycling buttons.
   - Optional Web Audio completion bell with mute toggle.
 - **Offline & Self-Saving**: Instant `localStorage` auto-persistence with graceful corrupted-data recovery and built-in ErrorBoundary.
-- **Export & Backup**: One-click CSV spreadsheet export and standalone offline HTML export.
+- **Export & Backup**: One-click Markdown Daily Agenda checklist (`.md`), CSV spreadsheet export (`.csv`), full JSON state backup/restore (`.json`), and standalone self-saving offline HTML export (`my-tasks.html`).
 - **PWA & Production Ready**: Web app manifest, offline service worker (`/sw.js`) with asset precaching, SEO Open Graph / Twitter meta tags, responsive typography, and cross-platform SPA routing support.
 
 ---
@@ -65,7 +65,7 @@ Starts the local development server at `http://localhost:3000`.
 npm test
 ```
 
-Runs the test suite (116 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, inline priority shortcuts, modal and page dark surfaces, and CSV exports.
+Runs the test suite (119 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, undo/redo, centralized theme tokens, PWA caching, inline priority shortcuts, modal and page dark surfaces, Markdown checklist exports, and CSV exports.
 
 ### Typecheck & Linting
 
