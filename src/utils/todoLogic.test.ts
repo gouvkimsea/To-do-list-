@@ -31,6 +31,8 @@ import {
   filterDayColumnsByPriority,
   filterTasksByPriority,
   countTasksByPriority,
+  filterDayColumnsByCompletion,
+  filterTasksByCompletion,
   countMatchingTasks,
   formatVoiceTranscript,
   isSpeechRecognitionSupported,
@@ -58,6 +60,7 @@ import {
   generateCsvExport,
   generateMarkdownExport,
   generateArchivedMarkdownExport,
+  generateStandupSummary,
   generateStandaloneHtmlExport,
   parsePersistedDashboardState,
   isValidDashboardBackup,
@@ -2225,6 +2228,26 @@ test('filterDayColumnsByPriority, filterTasksByPriority, and countTasksByPriorit
   assert.equal(highTasks.every((t) => t.priority === 'High'), true);
 
   assert.equal(filterTasksByPriority(allTasks, 'All').length, allTasks.length);
+});
+
+test('filterDayColumnsByCompletion and generateStandupSummary hide completed tasks and format standup notes', () => {
+  const columns = createInitialWeekColumns();
+  const hiddenCols = filterDayColumnsByCompletion(columns, true);
+  const remaining = hiddenCols.flatMap((c) => c.tasks);
+  assert.ok(remaining.length > 0);
+  assert.equal(remaining.every((t) => !t.completed), true);
+
+  // When hideCompleted is false, columns are returned unchanged
+  assert.equal(filterDayColumnsByCompletion(columns, false), columns);
+  assert.equal(filterTasksByCompletion(columns[0].tasks, false), columns[0].tasks);
+
+  const standup = generateStandupSummary(columns, 'Jun 8 - Jun 14');
+  assert.ok(standup.includes('Weekly Standup (Jun 8 - Jun 14)'));
+  assert.ok(standup.includes('Done ('));
+  assert.ok(standup.includes('Up Next ('));
+
+  const emptyStandup = generateStandupSummary([], 'Empty');
+  assert.equal(emptyStandup, 'Weekly Standup (Empty)\nNo tasks scheduled yet.');
 });
 
 

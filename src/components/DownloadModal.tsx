@@ -19,6 +19,7 @@ import {
   THEMES,
   generateStandaloneHtmlExport,
   generateMarkdownExport,
+  generateStandupSummary,
 } from '../utils/todoLogic';
 
 interface DownloadModalProps {
@@ -47,6 +48,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   const [activeTab, setActiveTab] = useState<'download' | 'demo'>(initialTab);
   const [downloadedItem, setDownloadedItem] = useState<string | null>(null);
   const [copiedMarkdown, setCopiedMarkdown] = useState(false);
+  const [copiedStandup, setCopiedStandup] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -55,6 +57,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       setActiveTab(initialTab);
       setDownloadedItem(null);
       setCopiedMarkdown(false);
+      setCopiedStandup(false);
       setImportError(null);
     }
   }, [initialTab, isOpen]);
@@ -132,6 +135,23 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       }
     } catch {
       setImportError('Unable to copy Markdown to clipboard. Please use Download Markdown.');
+    }
+  };
+
+  const handleCopyStandup = async () => {
+    try {
+      const summary = generateStandupSummary(columns, weekRangeLabel);
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(summary);
+        setCopiedStandup(true);
+        setDownloadedItem('Copied plain-text standup summary to clipboard!');
+        setImportError(null);
+        setTimeout(() => setCopiedStandup(false), 2000);
+      } else {
+        setImportError('Clipboard access is not supported in this browser.');
+      }
+    } catch {
+      setImportError('Unable to copy standup summary to clipboard.');
     }
   };
 
@@ -373,7 +393,26 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       Clean checklist for Obsidian, Notion, GitHub issues &amp; logbooks
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handleCopyStandup}
+                      data-testid="copy-standup-btn"
+                      aria-label="Copy plain-text standup summary to clipboard"
+                      className="bg-[#FAF7F2] dark:bg-[#28231E] hover:bg-[#EFEBE4] dark:hover:bg-[#332C25] text-[#4A433C] dark:text-[#EDE8E1] border border-[#DDD5C7] dark:border-[#38332E] px-3 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {copiedStandup ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#2D6E48] dark:text-[#74D69B]" />
+                          <span>Standup Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Standup</span>
+                        </>
+                      )}
+                    </button>
                     <button
                       type="button"
                       onClick={handleCopyMarkdown}

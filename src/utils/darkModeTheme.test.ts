@@ -424,6 +424,19 @@ test('ArchiveModal exposes category filter pills and InteractiveDashboard suppor
     dashboardContent.includes('-priority-filter-'),
     'InteractiveDashboard must render High/Med/Low priority filter pills'
   );
+  assert.ok(
+    dashboardContent.includes('-hide-done-toggle'),
+    'InteractiveDashboard must render Hide Done toggle pill'
+  );
+
+  const downloadContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/DownloadModal.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    downloadContent.includes('copy-standup-btn'),
+    'DownloadModal must expose Copy Standup Summary button'
+  );
 });
 
 

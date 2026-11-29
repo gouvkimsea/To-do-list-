@@ -2618,6 +2618,29 @@ export function countTasksByPriority(
   return counts;
 }
 
+export function filterTasksByCompletion<
+  T extends { text: string; completed: boolean }
+>(tasks: T[], hideCompleted: boolean): T[] {
+  if (!hideCompleted) return tasks;
+  return tasks.filter(
+    (t) =>
+      t.text.trim().length > 0 &&
+      t.text.trim() !== '—' &&
+      !t.completed
+  );
+}
+
+export function filterDayColumnsByCompletion(
+  columns: DayColumn[],
+  hideCompleted: boolean
+): DayColumn[] {
+  if (!hideCompleted) return columns;
+  return columns.map((col) => ({
+    ...col,
+    tasks: filterTasksByCompletion(col.tasks, true),
+  }));
+}
+
 export function countTasksByCategory(
   tasks: Array<{ text: string; category: TaskCategory }>
 ): Record<TaskCategory, number> {
@@ -3328,6 +3351,56 @@ export function generateCsvExport(columns: DayColumn[]): string {
   }
 
   return rows.join('\n');
+}
+
+export function generateStandupSummary(
+  columns: DayColumn[],
+  weekRangeLabel = 'Weekly Tasks'
+): string {
+  const active = columns.flatMap((col) =>
+    col.tasks
+      .filter((t) => t.text.trim().length > 0 && t.text.trim() !== '—')
+      .map((t) => ({ ...t, dayName: col.dayName }))
+  );
+
+  if (active.length === 0) {
+    return `Weekly Standup (${weekRangeLabel})\nNo tasks scheduled yet.`;
+  }
+
+  const done = active.filter((t) => t.completed);
+  const inProgress = active.filter(
+    (t) => !t.completed && t.status === 'In Progress'
+  );
+  const upNextHigh = active.filter(
+    (t) => !t.completed && t.status !== 'In Progress' && t.priority === 'High'
+  );
+  const otherPending = active.filter(
+    (t) => !t.completed && t.status !== 'In Progress' && t.priority !== 'High'
+  );
+
+  const lines: string[] = [`Weekly Standup (${weekRangeLabel})`];
+
+  if (done.length > 0) {
+    lines.push('', `Done (${done.length}):`);
+    done.forEach((t) => lines.push(`• ${t.text.trim()} (${t.dayName})`));
+  }
+
+  if (inProgress.length > 0) {
+    lines.push('', `In Progress (${inProgress.length}):`);
+    inProgress.forEach((t) =>
+      lines.push(`• ${t.text.trim()} [${t.priority}] (${t.dayName})`)
+    );
+  }
+
+  const upNext = [...upNextHigh, ...otherPending];
+  if (upNext.length > 0) {
+    lines.push('', `Up Next (${upNext.length}):`);
+    upNext.forEach((t) =>
+      lines.push(`• ${t.text.trim()} [${t.priority}] (${t.dayName})`)
+    );
+  }
+
+  return lines.join('\n');
 }
 
 export function generateMarkdownExport(

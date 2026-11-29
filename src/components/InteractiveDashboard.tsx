@@ -4,6 +4,7 @@ import {
   Check,
   CheckCheck,
   Copy,
+  EyeOff,
   Search,
   X,
   GripVertical,
@@ -68,10 +69,12 @@ import {
   cyclePriority,
   cycleRecurringInterval,
   filterDayColumnsByCategory,
+  filterDayColumnsByCompletion,
   filterDayColumnsByPriority,
   filterDayColumnsByKeyword,
   filterDetailedTasksByKeyword,
   filterTasksByCategory,
+  filterTasksByCompletion,
   filterTasksByPriority,
   formatMonthYearFromDate,
   getTaskMatchDetail,
@@ -985,6 +988,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   const [activePriorityFilter, setActivePriorityFilter] = useState<
     'All' | Priority
   >('All');
+  const [hideCompleted, setHideCompleted] = useState<boolean>(false);
   const [mobileDayFilter, setMobileDayFilter] = useState<string | 'all'>('all');
   const [quickAddValues, setQuickAddValues] = useState<Record<string, string>>(
     {}
@@ -1006,7 +1010,10 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   const carryOverInfo = useMemo(() => countCarryOverCandidates(columns), [columns]);
 
   const isFiltering =
-    isSearching || activeTagFilter !== 'All' || activePriorityFilter !== 'All';
+    isSearching ||
+    activeTagFilter !== 'All' ||
+    activePriorityFilter !== 'All' ||
+    hideCompleted;
   const dndActive =
     enableDragAndDrop && Boolean(onReorderOrMoveDailyTask) && !isFiltering;
 
@@ -1169,16 +1176,21 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
       ? filterDayColumnsByCategory(keywordFilteredColumns, activeTagFilter)
       : keywordFilteredColumns;
 
-  const filteredColumns =
+  const priorityFilteredColumns =
     activePriorityFilter !== 'All'
       ? filterDayColumnsByPriority(categoryFilteredColumns, activePriorityFilter)
       : categoryFilteredColumns;
+
+  const filteredColumns = hideCompleted
+    ? filterDayColumnsByCompletion(priorityFilteredColumns, true)
+    : priorityFilteredColumns;
 
   const displayedColumns =
     visibleColumnSlice &&
     !isSearching &&
     activeTagFilter === 'All' &&
-    activePriorityFilter === 'All'
+    activePriorityFilter === 'All' &&
+    !hideCompleted
       ? filteredColumns.slice(visibleColumnSlice[0], visibleColumnSlice[1])
       : filteredColumns;
 
@@ -1209,10 +1221,13 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
       activeTagFilter !== 'All'
         ? filterTasksByCategory(keywordGoals, activeTagFilter)
         : keywordGoals;
-    const filteredGoals =
+    const priorityGoals =
       activePriorityFilter !== 'All'
         ? filterTasksByPriority(categoryGoals, activePriorityFilter)
         : categoryGoals;
+    const filteredGoals = hideCompleted
+      ? filterTasksByCompletion(priorityGoals, true)
+      : priorityGoals;
 
     const completedCount = goals.filter(
       (g) => g.completed && g.text.trim().length > 0
@@ -1955,12 +1970,31 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
             );
           })}
 
-          {(activeTagFilter !== 'All' || activePriorityFilter !== 'All') && (
+          <button
+            type="button"
+            onClick={() => setHideCompleted((prev) => !prev)}
+            aria-pressed={hideCompleted}
+            data-testid={`${instancePrefix}-hide-done-toggle`}
+            title="Hide completed tasks to focus on remaining work"
+            className={`ml-1 px-2 py-1 rounded text-[10px] font-bold border transition-all cursor-pointer whitespace-nowrap shrink-0 leading-none inline-flex items-center gap-1 touch-manipulation ${
+              hideCompleted
+                ? 'bg-[#2F2B28] dark:bg-[#FAF6F0] text-white dark:text-[#141210] border-[#2F2B28] dark:border-[#FAF6F0] shadow-2xs'
+                : 'bg-white dark:bg-[#231F1C] text-[#5A534C] dark:text-[#A8A199] border-[#DED8CE] dark:border-[#38332E] hover:bg-[#F3EFE9] dark:hover:bg-[#2D2823]'
+            }`}
+          >
+            <EyeOff className="w-2.5 h-2.5 shrink-0" />
+            <span>{hideCompleted ? 'Hiding Done' : 'Hide Done'}</span>
+          </button>
+
+          {(activeTagFilter !== 'All' ||
+            activePriorityFilter !== 'All' ||
+            hideCompleted) && (
             <button
               type="button"
               onClick={() => {
                 setActiveTagFilter('All');
                 setActivePriorityFilter('All');
+                setHideCompleted(false);
               }}
               data-testid={`${instancePrefix}-tag-filter-reset`}
               className="text-[10px] font-semibold text-[#8A8279] hover:text-[#2F2B28] underline ml-1 cursor-pointer whitespace-nowrap shrink-0 touch-manipulation"
