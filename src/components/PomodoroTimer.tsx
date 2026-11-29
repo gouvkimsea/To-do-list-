@@ -14,6 +14,7 @@ import {
   POMODORO_STORAGE_KEY,
   createInitialPomodoroState,
   formatPomodoroTime,
+  formatPomodoroDocumentTitle,
   calculatePomodoroProgress,
   togglePomodoroStartStop,
   stopAndResetPomodoro,
@@ -75,6 +76,23 @@ export const PomodoroProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [state.completedSessions]);
 
   const lastTickRef = useRef<number>(Date.now());
+  const baseTitleRef = useRef<string>(
+    typeof document !== 'undefined' ? document.title : 'Interactive Weekly To-Do List'
+  );
+
+  // Sync live countdown to browser tab title while timer is running
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = formatPomodoroDocumentTitle(state, baseTitleRef.current);
+  }, [state.status, state.secondsLeft, state.mode]);
+
+  useEffect(() => {
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.title = baseTitleRef.current;
+      }
+    };
+  }, []);
 
   // Timestamp-based tick while running, immune to background tab timer throttling
   useEffect(() => {

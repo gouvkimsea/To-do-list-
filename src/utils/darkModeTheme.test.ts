@@ -355,5 +355,25 @@ test('ArchiveModal exposes Export .md button for archived tasks', () => {
   );
 });
 
+test('PomodoroTimer updates browser tab title and InteractiveDashboard supports deleting goals', () => {
+  const pomodoroContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/PomodoroTimer.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    pomodoroContent.includes('formatPomodoroDocumentTitle'),
+    'PomodoroTimer must use formatPomodoroDocumentTitle for live tab countdown'
+  );
+
+  const dashboardContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/InteractiveDashboard.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    dashboardContent.includes('-delete-goal-'),
+    'InteractiveDashboard must render delete goal action buttons in Month/Year views'
+  );
+});
+
 
 

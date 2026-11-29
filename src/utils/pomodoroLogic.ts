@@ -172,3 +172,14 @@ export function tickPomodoro(
     didComplete: false,
   };
 }
+
+export function formatPomodoroDocumentTitle(
+  state: PomodoroState,
+  baseTitle: string
+): string {
+  if (state.status !== 'running') {
+    return baseTitle;
+  }
+  const modeLabel = state.mode === 'break' ? 'Break' : 'Focus';
+  return `${formatPomodoroTime(state.secondsLeft)} ${modeLabel} · ${baseTitle}`;
+}

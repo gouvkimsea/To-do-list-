@@ -1515,6 +1515,13 @@ export function addGoalTask(
   };
 }
 
+export function deleteGoalTask(
+  goals: DetailedTask[],
+  taskId: string
+): DetailedTask[] {
+  return goals.filter((g) => g.id !== taskId);
+}
+
 export function updateDailyTaskNotes(
   columns: DayColumn[],
   dayId: string,

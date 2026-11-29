@@ -5,6 +5,7 @@ import {
   SHORT_BREAK_SECONDS,
   createInitialPomodoroState,
   formatPomodoroTime,
+  formatPomodoroDocumentTitle,
   calculatePomodoroProgress,
   startPomodoro,
   pausePomodoro,
@@ -132,4 +133,25 @@ test('tickPomodoro accurately advances across large background tab deltas', () =
   assert.equal(completed.nextState.secondsLeft, 0);
   assert.equal(completed.nextState.status, 'completed');
   assert.equal(completed.nextState.completedSessions, 1);
+});
+
+test('formatPomodoroDocumentTitle shows live countdown only while timer is running', () => {
+  const baseTitle = 'Interactive Weekly To-Do List';
+  const idle = createInitialPomodoroState(0);
+  assert.equal(formatPomodoroDocumentTitle(idle, baseTitle), baseTitle);
+
+  const runningFocus = startPomodoro(idle);
+  assert.equal(
+    formatPomodoroDocumentTitle(runningFocus, baseTitle),
+    `25:00 Focus · ${baseTitle}`
+  );
+
+  const runningBreak = startPomodoro(switchPomodoroMode(idle, 'break'));
+  assert.equal(
+    formatPomodoroDocumentTitle(runningBreak, baseTitle),
+    `05:00 Break · ${baseTitle}`
+  );
+
+  const paused = pausePomodoro(runningFocus);
+  assert.equal(formatPomodoroDocumentTitle(paused, baseTitle), baseTitle);
 });

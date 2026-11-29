@@ -130,6 +130,7 @@ interface InteractiveDashboardProps {
     rawText: string,
     options?: { category?: TaskCategory; priority?: Priority }
   ) => void;
+  onDeleteGoalTask?: (view: 'month' | 'year', taskId: string) => void;
   visibleColumnSlice?: [number, number];
   compact?: boolean;
   instancePrefix?: string;
@@ -923,6 +924,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   onCycleGoalCategory,
   onUpdateGoalText,
   onAddGoalTask,
+  onDeleteGoalTask,
   visibleColumnSlice,
   compact = false,
   instancePrefix = 'main',
@@ -1342,6 +1344,19 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                     >
                       {goal.status}
                     </button>
+
+                    {onDeleteGoalTask && (
+                      <button
+                        type="button"
+                        onClick={() => onDeleteGoalTask(mode, goal.id)}
+                        data-testid={`${instancePrefix}-delete-goal-${goal.id}`}
+                        aria-label={`Delete goal "${goal.text}"`}
+                        title="Delete goal"
+                        className="p-1 rounded-md text-[#B5ADA3] dark:text-[#787067] hover:text-[#9E3F38] dark:hover:text-[#FF8A8A] hover:bg-[#FDECEB] dark:hover:bg-[#381E1C] transition-colors cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>

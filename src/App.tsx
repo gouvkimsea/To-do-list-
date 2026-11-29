@@ -41,6 +41,7 @@ import {
   carryOverUnfinishedTasks,
   sortWeekTasksByPriority,
   addGoalTask,
+  deleteGoalTask,
   clearDetailedTasksByCompletion,
   formatWeekRangeFromDate,
   shouldTriggerDayCompleteConfetti,
@@ -1366,6 +1367,11 @@ export default function App() {
     });
   };
 
+  const handleDeleteGoalTask = (mode: 'month' | 'year', taskId: string) => {
+    const setter = mode === 'month' ? setMonthlyGoals : setYearlyGoals;
+    setter((prev) => deleteGoalTask(prev, taskId));
+  };
+
   const handleExportCsv = () => {
     const csvContent = generateCsvExport(columns);
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -1485,6 +1491,7 @@ export default function App() {
     onCycleGoalCategory: handleCycleGoalCategory,
     onUpdateGoalText: handleUpdateGoalText,
     onAddGoalTask: handleAddGoalTask,
+    onDeleteGoalTask: handleDeleteGoalTask,
     onExportCsv: handleExportCsv,
     onExportJsonBackup: handleExportJsonBackup,
     onImportJsonBackup: handleImportJsonBackup,

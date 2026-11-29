@@ -30,6 +30,7 @@ export const HowItWorksPage: React.FC<SharedDashboardPageProps> = ({
   onCycleGoalCategory,
   onUpdateGoalText,
   onAddGoalTask,
+  onDeleteGoalTask,
   onQuickSave,
 }) => {
   const [bookmarked, setBookmarked] = useState<boolean>(false);
@@ -111,6 +112,7 @@ export const HowItWorksPage: React.FC<SharedDashboardPageProps> = ({
             onCycleGoalCategory={onCycleGoalCategory}
             onUpdateGoalText={onUpdateGoalText}
             onAddGoalTask={onAddGoalTask}
+            onDeleteGoalTask={onDeleteGoalTask}
             instancePrefix="fullweek"
           />
 

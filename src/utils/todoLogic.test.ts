@@ -19,6 +19,7 @@ import {
   createInitialMonthlyGoals,
   createInitialYearlyGoals,
   addGoalTask,
+  deleteGoalTask,
   clearWeekTasks,
   formatWeekRangeFromDate,
   formatMonthYearFromDate,
@@ -2099,6 +2100,14 @@ test('generateArchivedMarkdownExport formats archived accomplishments log with s
   assert.ok(md.includes('> **Total Archived**: 1 completed task'));
   assert.ok(md.includes('- [x] Finalize Q3 OKRs `[High]` #work *(from Monday (Jun 8))*'));
   assert.ok(md.includes('  - Notes: Shared with engineering leads'));
+});
+
+test('deleteGoalTask removes the matching goal and leaves others intact', () => {
+  const initial = createInitialMonthlyGoals();
+  const targetId = initial[0].id;
+  const next = deleteGoalTask(initial, targetId);
+  assert.equal(next.length, initial.length - 1);
+  assert.equal(next.some((g) => g.id === targetId), false);
 });
 
 
