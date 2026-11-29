@@ -9,6 +9,8 @@ import {
   Play,
   Database,
   FileText,
+  Copy,
+  Check,
 } from 'lucide-react';
 import {
   DayColumn,
@@ -43,6 +45,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'download' | 'demo'>(initialTab);
   const [downloadedItem, setDownloadedItem] = useState<string | null>(null);
+  const [copiedMarkdown, setCopiedMarkdown] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -50,6 +53,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     if (isOpen) {
       setActiveTab(initialTab);
       setDownloadedItem(null);
+      setCopiedMarkdown(false);
       setImportError(null);
     }
   }, [initialTab, isOpen]);
@@ -107,6 +111,27 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     URL.revokeObjectURL(url);
     setDownloadedItem('weekly-tasks.md');
     setImportError(null);
+  };
+
+  const handleCopyMarkdown = async () => {
+    try {
+      const mdContent = generateMarkdownExport(
+        columns,
+        activeTheme,
+        weekRangeLabel
+      );
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(mdContent);
+        setCopiedMarkdown(true);
+        setDownloadedItem('Copied Markdown checklist to clipboard!');
+        setImportError(null);
+        setTimeout(() => setCopiedMarkdown(false), 2000);
+      } else {
+        setImportError('Clipboard access is not supported in this browser.');
+      }
+    } catch {
+      setImportError('Unable to copy Markdown to clipboard. Please use Download Markdown.');
+    }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -347,14 +372,34 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       Clean checklist for Obsidian, Notion, GitHub issues &amp; logbooks
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleDownloadMarkdown}
-                    className="bg-[#564385] hover:bg-[#46356E] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download Markdown</span>
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handleCopyMarkdown}
+                      aria-label="Copy Markdown checklist to clipboard"
+                      className="bg-[#FAF7F2] dark:bg-[#28231E] hover:bg-[#EFEBE4] dark:hover:bg-[#332C25] text-[#4A433C] dark:text-[#EDE8E1] border border-[#DDD5C7] dark:border-[#38332E] px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {copiedMarkdown ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#2D6E48] dark:text-[#74D69B]" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDownloadMarkdown}
+                      className="bg-[#564385] hover:bg-[#46356E] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download Markdown</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

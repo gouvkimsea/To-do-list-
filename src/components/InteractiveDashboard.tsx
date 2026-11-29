@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   RotateCcw,
   Check,
@@ -57,6 +57,7 @@ import {
   THEMES,
   ViewMode,
   calculateDayProgress,
+  countCarryOverCandidates,
   countMatchingTasks,
   countTasksByCategory,
   countWeekTasksByCompletion,
@@ -116,6 +117,7 @@ interface InteractiveDashboardProps {
   showBulkActions?: boolean;
   onClearCompletedTasks?: () => void;
   onClearPendingTasks?: () => void;
+  onCarryOverUnfinishedTasks?: () => void;
   onToggleGoalTask?: (view: 'month' | 'year', taskId: string) => void;
   onCycleGoalPriority?: (view: 'month' | 'year', taskId: string) => void;
   onCycleGoalStatus?: (view: 'month' | 'year', taskId: string) => void;
@@ -906,6 +908,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   showBulkActions = false,
   onClearCompletedTasks,
   onClearPendingTasks,
+  onCarryOverUnfinishedTasks,
   onToggleGoalTask,
   onCycleGoalPriority,
   onCycleGoalStatus,
@@ -940,6 +943,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   >({});
   const [bulkMenuOpen, setBulkMenuOpen] = useState<boolean>(false);
   const bulkMenuRef = useRef<HTMLDivElement>(null);
+  const carryOverInfo = useMemo(() => countCarryOverCandidates(columns), [columns]);
 
   const isFiltering = isSearching || activeTagFilter !== 'All';
   const dndActive =
@@ -1588,7 +1592,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
             </button>
           )}
 
-          {showBulkActions && (onClearCompletedTasks || onClearPendingTasks || onArchiveCompletedTasks) && (
+          {showBulkActions && (onClearCompletedTasks || onClearPendingTasks || onArchiveCompletedTasks || onCarryOverUnfinishedTasks) && (
             <div ref={bulkMenuRef} className="relative">
               <button
                 type="button"
@@ -1616,6 +1620,29 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                   data-testid={`${instancePrefix}-bulk-actions-menu`}
                   className="absolute right-0 mt-1.5 w-64 max-w-[calc(100vw-2rem)] bg-[#FDFBF7] border border-[#E5DEC9] rounded-xl shadow-[0_14px_32px_-8px_rgba(47,43,40,0.18)] py-1.5 z-40"
                 >
+                  {onCarryOverUnfinishedTasks && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid={`${instancePrefix}-carry-over-btn`}
+                      disabled={carryOverInfo.count === 0}
+                      onClick={() => {
+                        onCarryOverUnfinishedTasks();
+                        setBulkMenuOpen(false);
+                      }}
+                      className="w-full px-3.5 py-2 text-left text-xs font-semibold text-[#3B3530] hover:bg-[#F4EFE6] disabled:opacity-45 disabled:pointer-events-none flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                    >
+                      <span>
+                        {carryOverInfo.targetDayName
+                          ? `Carry over unfinished to ${carryOverInfo.targetDayName}`
+                          : 'Carry over unfinished to Today'}
+                      </span>
+                      <span className="text-[10px] font-bold bg-[#E3EDF7] text-[#355C85] px-2 py-0.5 rounded-full tabular-nums">
+                        {carryOverInfo.count}
+                      </span>
+                    </button>
+                  )}
+
                   {onArchiveCompletedTasks && (
                     <button
                       type="button"

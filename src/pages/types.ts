@@ -51,6 +51,7 @@ export interface SharedDashboardPageProps {
   onResetWeek: () => void;
   onClearCompletedTasks: () => void;
   onClearPendingTasks: () => void;
+  onCarryOverUnfinishedTasks?: () => void;
   onToggleDetailedTask: (taskId: string) => void;
   onCycleDetailedPriority: (taskId: string) => void;
   onCycleDetailedStatus: (taskId: string) => void;

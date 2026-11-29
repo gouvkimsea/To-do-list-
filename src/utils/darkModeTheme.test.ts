@@ -268,5 +268,33 @@ test('WeeklyProgressTrendsChart provides accessible screen-reader summary and ze
   );
 });
 
+test('DownloadModal supports Copy Markdown to clipboard and InteractiveDashboard supports Carry Over Unfinished Tasks', () => {
+  const downloadModalContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/DownloadModal.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    downloadModalContent.includes('handleCopyMarkdown'),
+    'DownloadModal must implement handleCopyMarkdown'
+  );
+  assert.ok(
+    downloadModalContent.includes('Copy Markdown checklist to clipboard'),
+    'DownloadModal must include accessible aria-label for Copy Markdown button'
+  );
+
+  const dashboardContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/InteractiveDashboard.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    dashboardContent.includes('carry-over-btn'),
+    'InteractiveDashboard bulk actions menu must include carry-over button'
+  );
+  assert.ok(
+    dashboardContent.includes('Carry over unfinished to'),
+    'InteractiveDashboard must display dynamic Carry over unfinished label'
+  );
+});
+
 
 

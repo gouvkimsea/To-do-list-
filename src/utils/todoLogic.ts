@@ -1553,6 +1553,136 @@ export function clearPendingWeekTasks(columns: DayColumn[]): DayColumn[] {
   });
 }
 
+export function countCarryOverCandidates(
+  columns: DayColumn[],
+  targetDayId?: string
+): { count: number; targetDayId: string | null; targetDayName: string } {
+  const targetIdx = targetDayId
+    ? columns.findIndex((c) => c.id === targetDayId)
+    : columns.findIndex((c) => c.isToday === true);
+
+  if (targetIdx <= 0) {
+    return {
+      count: 0,
+      targetDayId: targetIdx === 0 ? columns[0].id : null,
+      targetDayName: targetIdx === 0 ? columns[0].dayName : '',
+    };
+  }
+
+  let count = 0;
+  for (let i = 0; i < targetIdx; i++) {
+    for (const task of columns[i].tasks) {
+      const hasText = task.text.trim().length > 0 && task.text.trim() !== '—';
+      if (hasText && !task.completed) {
+        count += 1;
+      }
+    }
+  }
+
+  return {
+    count,
+    targetDayId: columns[targetIdx].id,
+    targetDayName: columns[targetIdx].dayName,
+  };
+}
+
+export function carryOverUnfinishedTasks(
+  columns: DayColumn[],
+  targetDayId?: string
+): { columns: DayColumn[]; movedCount: number; targetDayName: string } {
+  const targetIdx = targetDayId
+    ? columns.findIndex((c) => c.id === targetDayId)
+    : columns.findIndex((c) => c.isToday === true);
+
+  if (targetIdx <= 0) {
+    return {
+      columns,
+      movedCount: 0,
+      targetDayName: targetIdx === 0 ? columns[0].dayName : '',
+    };
+  }
+
+  const carriedTasks: DailyTask[] = [];
+  const nextColumns = columns.map((col, colIdx) => {
+    if (colIdx < targetIdx) {
+      const completedTasks: DailyTask[] = [];
+      for (const task of col.tasks) {
+        const hasText = task.text.trim().length > 0 && task.text.trim() !== '—';
+        if (hasText && !task.completed) {
+          carriedTasks.push({
+            ...task,
+            notes: task.notes ?? '',
+          });
+        } else if (hasText && task.completed) {
+          completedTasks.push({
+            ...task,
+            notes: task.notes ?? '',
+          });
+        }
+      }
+
+      const desiredSlots = Math.max(6, col.tasks.length);
+      const nextTasks: DailyTask[] = [...completedTasks];
+      while (nextTasks.length < desiredSlots) {
+        const slotIdx = nextTasks.length;
+        nextTasks.push({
+          id: `${col.id}-slot-${slotIdx}-${Date.now()}`,
+          text: '',
+          completed: false,
+          priority: 'Med',
+          status: 'To Do',
+          category: 'Personal',
+          notes: '',
+        });
+      }
+
+      return {
+        ...col,
+        tasks: nextTasks,
+      };
+    }
+
+    return col;
+  });
+
+  if (carriedTasks.length === 0) {
+    return {
+      columns,
+      movedCount: 0,
+      targetDayName: columns[targetIdx].dayName,
+    };
+  }
+
+  const targetCol = nextColumns[targetIdx];
+  const updatedTargetTasks = [...targetCol.tasks];
+  let carryCursor = 0;
+
+  for (let i = 0; i < updatedTargetTasks.length && carryCursor < carriedTasks.length; i++) {
+    const slot = updatedTargetTasks[i];
+    const isEmptySlot = slot.text.trim().length === 0 || slot.text.trim() === '—';
+    if (isEmptySlot) {
+      updatedTargetTasks[i] = carriedTasks[carryCursor];
+      carryCursor += 1;
+    }
+  }
+
+  while (carryCursor < carriedTasks.length) {
+    updatedTargetTasks.push(carriedTasks[carryCursor]);
+    carryCursor += 1;
+  }
+
+  nextColumns[targetIdx] = {
+    ...targetCol,
+    tasks: updatedTargetTasks,
+  };
+
+  return {
+    columns: nextColumns,
+    movedCount: carriedTasks.length,
+    targetDayName: targetCol.dayName,
+  };
+}
+
 export function clearDetailedTasksByCompletion(
   tasks: DetailedTask[],
   mode: 'completed' | 'pending'

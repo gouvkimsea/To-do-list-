@@ -36,6 +36,8 @@ import {
   countWeekTasksByCompletion,
   clearCompletedWeekTasks,
   clearPendingWeekTasks,
+  countCarryOverCandidates,
+  carryOverUnfinishedTasks,
   updateDailyTaskNotes,
   isKnownRoutePath,
   sanitizeTaskText,
@@ -1935,6 +1937,42 @@ test('generateMarkdownExport generates clean Markdown checklist with priorities,
   ];
   const emptyMd = generateMarkdownExport(emptyColumns, 'neutral', 'Empty Week');
   assert.ok(emptyMd.includes('- _No tasks scheduled._'), 'Must show empty day fallback');
+});
+
+test('countCarryOverCandidates and carryOverUnfinishedTasks move pending tasks from earlier days to Today', () => {
+  const columns = createInitialWeekColumns();
+  // Thursday is marked isToday: true in initial columns (index 3)
+  const initialCandidates = countCarryOverCandidates(columns);
+  assert.equal(initialCandidates.targetDayName, 'Thursday');
+  assert.ok(initialCandidates.count > 0, 'Should detect unfinished tasks before Thursday');
+
+  const result = carryOverUnfinishedTasks(columns);
+  assert.equal(result.movedCount, initialCandidates.count);
+  assert.equal(result.targetDayName, 'Thursday');
+
+  // Earlier days (Mon, Tue, Wed) should now have 0 unfinished non-empty tasks
+  const afterCandidates = countCarryOverCandidates(result.columns);
+  assert.equal(afterCandidates.count, 0, 'No pending tasks should remain in earlier days');
+
+  // Completed tasks in earlier days must remain intact
+  const monCompleted = result.columns[0].tasks.filter(
+    (t) => t.text.trim().length > 0 && t.completed
+  );
+  assert.ok(monCompleted.length > 0, 'Completed tasks in Monday must be preserved');
+
+  // Thursday should now contain the carried-over unfinished tasks
+  const thuPending = result.columns[3].tasks.filter(
+    (t) => t.text.trim().length > 0 && !t.completed
+  );
+  assert.ok(
+    thuPending.length >= result.movedCount,
+    'Thursday should contain all carried-over pending tasks'
+  );
+
+  // Edge case: Monday as target (index 0) moves 0 tasks
+  const mondayResult = carryOverUnfinishedTasks(columns, 'mon');
+  assert.equal(mondayResult.movedCount, 0);
+  assert.equal(mondayResult.targetDayName, 'Monday');
 });
 
 

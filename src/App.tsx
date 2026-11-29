@@ -38,6 +38,7 @@ import {
   clearWeekTasks,
   clearCompletedWeekTasks,
   clearPendingWeekTasks,
+  carryOverUnfinishedTasks,
   clearDetailedTasksByCompletion,
   formatWeekRangeFromDate,
   shouldTriggerDayCompleteConfetti,
@@ -1183,6 +1184,16 @@ export default function App() {
     }
   };
 
+  const handleCarryOverUnfinishedTasks = () => {
+    const result = carryOverUnfinishedTasks(columns);
+    if (result.movedCount > 0) {
+      setColumns(result.columns);
+      handleExplicitSave(
+        `Carried over ${result.movedCount} unfinished task${result.movedCount === 1 ? '' : 's'} to ${result.targetDayName}`
+      );
+    }
+  };
+
   const handleToggleDetailedTask = (taskId: string) => {
     const targetTask = detailedTasks.find((t) => t.id === taskId);
     if (targetTask && !targetTask.completed) {
@@ -1439,6 +1450,7 @@ export default function App() {
     onResetWeek: handleResetWeek,
     onClearCompletedTasks: handleClearCompletedTasks,
     onClearPendingTasks: handleClearPendingTasks,
+    onCarryOverUnfinishedTasks: handleCarryOverUnfinishedTasks,
     onToggleDetailedTask: handleToggleDetailedTask,
     onCycleDetailedPriority: handleCycleDetailedPriority,
     onCycleDetailedStatus: handleCycleDetailedStatus,
