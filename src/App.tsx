@@ -43,6 +43,7 @@ import {
   addGoalTask,
   deleteGoalTask,
   deleteDailyTask,
+  duplicateDailyTask,
   toggleDayCompletion,
   clearDetailedTasksByCompletion,
   formatWeekRangeFromDate,
@@ -1378,6 +1379,11 @@ export default function App() {
     setColumns((prev) => deleteDailyTask(prev, dayId, taskId));
   };
 
+  const handleDuplicateDailyTask = (dayId: string, taskId: string) => {
+    setColumns((prev) => duplicateDailyTask(prev, dayId, taskId));
+    handleExplicitSave('Duplicated task');
+  };
+
   const handleToggleDayCompletion = (dayId: string) => {
     const result = toggleDayCompletion(columns, dayId);
     if (result.changedCount > 0) {
@@ -1516,6 +1522,7 @@ export default function App() {
     onAddGoalTask: handleAddGoalTask,
     onDeleteGoalTask: handleDeleteGoalTask,
     onDeleteDailyTask: handleDeleteDailyTask,
+    onDuplicateDailyTask: handleDuplicateDailyTask,
     onToggleDayCompletion: handleToggleDayCompletion,
     onExportCsv: handleExportCsv,
     onExportJsonBackup: handleExportJsonBackup,

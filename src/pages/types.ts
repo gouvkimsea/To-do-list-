@@ -70,6 +70,7 @@ export interface SharedDashboardPageProps {
   ) => void;
   onDeleteGoalTask?: (mode: 'month' | 'year', taskId: string) => void;
   onDeleteDailyTask?: (dayId: string, taskId: string) => void;
+  onDuplicateDailyTask?: (dayId: string, taskId: string) => void;
   onToggleDayCompletion?: (dayId: string) => void;
   onExportCsv: () => void;
   onExportJsonBackup?: () => void;

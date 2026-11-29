@@ -402,5 +402,25 @@ test('WeeklyProgressTrendsChart renders category breakdown pill strip with theme
   );
 });
 
+test('ArchiveModal exposes category filter pills and InteractiveDashboard supports duplicating daily tasks', () => {
+  const archiveContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/ArchiveModal.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    archiveContent.includes('archive-category-filter'),
+    'ArchiveModal must render archive-category-filter pill bar'
+  );
+
+  const dashboardContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/InteractiveDashboard.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    dashboardContent.includes('-duplicate-task-'),
+    'InteractiveDashboard must render duplicate task button on daily task rows'
+  );
+});
+
 
 

@@ -14,6 +14,8 @@ import {
 import {
   ArchivedTask,
   CATEGORY_BADGE_STYLES,
+  TASK_CATEGORIES,
+  TaskCategory,
   ThemeId,
   THEMES,
   filterArchivedTasks,
@@ -60,11 +62,13 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
   onClearArchive,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<'All' | TaskCategory>('All');
   const theme = THEMES[activeTheme] || THEMES.terracotta;
 
   useEffect(() => {
     if (!isOpen) {
       setSearchQuery('');
+      setCategoryFilter('All');
       return;
     }
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -79,7 +83,11 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
 
   if (!isOpen) return null;
 
-  const filteredTasks = filterArchivedTasks(archivedTasks, searchQuery);
+  const filteredTasks = filterArchivedTasks(
+    archivedTasks,
+    searchQuery,
+    categoryFilter
+  );
 
   const handleExportArchiveMarkdown = () => {
     const md = generateArchivedMarkdownExport(archivedTasks);
@@ -198,6 +206,32 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
+            </div>
+          )}
+
+          {archivedTasks.length > 0 && (
+            <div
+              data-testid="archive-category-filter"
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              {(['All', ...TASK_CATEGORIES] as const).map((cat) => {
+                const isSelected = categoryFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategoryFilter(cat)}
+                    data-testid={`archive-filter-${cat.toLowerCase()}`}
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#2F2B28] dark:bg-[#FAF6F0] text-white dark:text-[#141210]'
+                        : 'bg-white dark:bg-[#231F1C] text-[#6E675F] dark:text-[#A8A199] border border-[#E2D9CC] dark:border-[#38332E] hover:bg-[#F3EFE9] dark:hover:bg-[#2D2823]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>

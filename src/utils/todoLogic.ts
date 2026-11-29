@@ -1596,6 +1596,58 @@ export function toggleDayCompletion(
   };
 }
 
+export function duplicateDailyTask(
+  columns: DayColumn[],
+  dayId: string,
+  taskId: string
+): DayColumn[] {
+  return columns.map((col) => {
+    if (col.id !== dayId) return col;
+    const source = col.tasks.find((t) => t.id === taskId);
+    if (!source || !source.text.trim() || source.text.trim() === '—') {
+      return col;
+    }
+
+    const emptySlotIdx = col.tasks.findIndex(
+      (t) => t.text.trim().length === 0 || t.text.trim() === '—'
+    );
+
+    if (emptySlotIdx !== -1) {
+      const nextTasks = col.tasks.map((t, idx) =>
+        idx === emptySlotIdx
+          ? {
+              ...t,
+              text: source.text,
+              completed: false,
+              priority: source.priority,
+              status: 'To Do' as TaskStatus,
+              category: source.category,
+              notes: source.notes ?? '',
+              recurring: source.recurring,
+            }
+          : t
+      );
+      return { ...col, tasks: nextTasks };
+    }
+
+    const clonedTask: DailyTask = {
+      id: `${col.id}-dup-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      text: source.text,
+      completed: false,
+      priority: source.priority,
+      status: 'To Do',
+      category: source.category,
+      notes: source.notes ?? '',
+      recurring: source.recurring,
+    };
+
+    return {
+      ...col,
+      tasks: [...col.tasks, clonedTask],
+    };
+  });
+}
+
 export function updateDailyTaskNotes(
   columns: DayColumn[],
   dayId: string,
@@ -2373,11 +2425,15 @@ export function restoreAllArchivedTasks(
 
 export function filterArchivedTasks(
   archivedTasks: ArchivedTask[],
-  query: string
+  query: string,
+  categoryFilter: 'All' | TaskCategory = 'All'
 ): ArchivedTask[] {
   const normalized = query.trim().toLowerCase();
-  if (!normalized) return archivedTasks;
   return archivedTasks.filter((item) => {
+    if (categoryFilter !== 'All' && item.category !== categoryFilter) {
+      return false;
+    }
+    if (!normalized) return true;
     const textMatch = item.text.toLowerCase().includes(normalized);
     const detailedMatch = Boolean(
       item.linkedDetailedText &&

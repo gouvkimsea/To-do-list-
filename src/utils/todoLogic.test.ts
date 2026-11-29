@@ -21,6 +21,7 @@ import {
   addGoalTask,
   deleteGoalTask,
   deleteDailyTask,
+  duplicateDailyTask,
   toggleDayCompletion,
   clearWeekTasks,
   formatWeekRangeFromDate,
@@ -2168,6 +2169,45 @@ test('buildCategoryBreakdown aggregates active weekly tasks by category with com
   for (let i = 1; i < breakdown.length; i++) {
     assert.ok(breakdown[i - 1].total >= breakdown[i].total);
   }
+});
+
+test('duplicateDailyTask clones task metadata as pending and filterArchivedTasks supports category filtering', () => {
+  const columns = createInitialWeekColumns();
+  const sourceTask = columns[0].tasks[0];
+  const duplicatedCols = duplicateDailyTask(columns, 'mon', sourceTask.id);
+  const matching = duplicatedCols[0].tasks.filter(
+    (t) => t.text === sourceTask.text
+  );
+  assert.equal(matching.length, 2, 'Should have original and duplicated task');
+  assert.equal(matching[1].completed, false, 'Duplicated task starts pending');
+  assert.equal(matching[1].priority, sourceTask.priority);
+  assert.equal(matching[1].category, sourceTask.category);
+
+  const archived = [
+    {
+      archiveId: 'a1',
+      originalTaskId: 't1',
+      text: 'Quarterly budget review',
+      priority: 'High' as const,
+      category: 'Finance' as const,
+      sourceType: 'daily' as const,
+      sourceLabel: 'Monday (Jun 8)',
+      archivedAt: '2026-06-08T12:00:00.000Z',
+    },
+    {
+      archiveId: 'a2',
+      originalTaskId: 't2',
+      text: 'Morning run',
+      priority: 'Med' as const,
+      category: 'Health' as const,
+      sourceType: 'daily' as const,
+      sourceLabel: 'Tuesday (Jun 9)',
+      archivedAt: '2026-06-09T12:00:00.000Z',
+    },
+  ];
+  assert.equal(filterArchivedTasks(archived, '', 'Finance').length, 1);
+  assert.equal(filterArchivedTasks(archived, '', 'Work').length, 0);
+  assert.equal(filterArchivedTasks(archived, 'run', 'Health').length, 1);
 });
 
 

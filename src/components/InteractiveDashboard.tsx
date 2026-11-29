@@ -3,6 +3,7 @@ import {
   RotateCcw,
   Check,
   CheckCheck,
+  Copy,
   Search,
   X,
   GripVertical,
@@ -141,6 +142,7 @@ interface InteractiveDashboardProps {
   onArchiveCompletedTasks?: () => void;
   onArchiveSingleDailyTask?: (dayId: string, taskId: string) => void;
   onDeleteDailyTask?: (dayId: string, taskId: string) => void;
+  onDuplicateDailyTask?: (dayId: string, taskId: string) => void;
   onToggleDayCompletion?: (dayId: string) => void;
   onOpenArchiveModal?: () => void;
 }
@@ -210,6 +212,7 @@ interface SortableDailyTaskRowProps {
   onUpdateDailyTaskNotes?: (dayId: string, taskId: string, notes: string) => void;
   onArchiveSingleDailyTask?: (dayId: string, taskId: string) => void;
   onDeleteDailyTask?: (dayId: string, taskId: string) => void;
+  onDuplicateDailyTask?: (dayId: string, taskId: string) => void;
   onQuickSave?: () => void;
   searchQuery?: string;
 }
@@ -233,6 +236,7 @@ const SortableDailyTaskRow: React.FC<SortableDailyTaskRowProps> = React.memo(({
   onUpdateDailyTaskNotes,
   onArchiveSingleDailyTask,
   onDeleteDailyTask,
+  onDuplicateDailyTask,
   onQuickSave,
   searchQuery,
 }) => {
@@ -573,6 +577,20 @@ const SortableDailyTaskRow: React.FC<SortableDailyTaskRowProps> = React.memo(({
             className="w-5 h-5 rounded flex items-center justify-center shrink-0 text-[#B8AFA6] hover:text-[#B05C37] hover:bg-[#F4EFE8] transition-colors cursor-pointer touch-manipulation"
           >
             <Archive className="w-3 h-3" />
+          </button>
+        )}
+
+        {/* Individual Duplicate Button for Non-Blank Daily Tasks */}
+        {!isBlank && !compact && onDuplicateDailyTask && (
+          <button
+            type="button"
+            onClick={() => onDuplicateDailyTask(dayId, task.id)}
+            aria-label={`Duplicate ${dayName} task "${task.text}" (${instancePrefix})`}
+            data-testid={`${instancePrefix}-duplicate-task-${task.id}`}
+            title="Duplicate task"
+            className="w-5 h-5 rounded flex items-center justify-center shrink-0 text-[#C2B9AF] dark:text-[#787067] hover:text-[#355C85] dark:hover:text-[#93B4F5] hover:bg-[#E3EDF7] dark:hover:bg-[#1D263B] transition-colors cursor-pointer touch-manipulation"
+          >
+            <Copy className="w-3 h-3" />
           </button>
         )}
 
@@ -952,6 +970,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   onArchiveCompletedTasks,
   onArchiveSingleDailyTask,
   onDeleteDailyTask,
+  onDuplicateDailyTask,
   onToggleDayCompletion,
   onOpenArchiveModal,
 }) => {
@@ -2253,6 +2272,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                             onUpdateDailyTaskNotes={onUpdateDailyTaskNotes}
                             onArchiveSingleDailyTask={onArchiveSingleDailyTask}
                             onDeleteDailyTask={onDeleteDailyTask}
+                            onDuplicateDailyTask={onDuplicateDailyTask}
                             onQuickSave={onQuickSave}
                             searchQuery={searchQuery}
                           />

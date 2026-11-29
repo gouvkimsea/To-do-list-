@@ -34,6 +34,7 @@ export const DailyColumnsPage: React.FC<SharedDashboardPageProps> = ({
   onArchiveCompletedTasks,
   onArchiveSingleDailyTask,
   onDeleteDailyTask,
+  onDuplicateDailyTask,
   onToggleDayCompletion,
   onOpenArchiveModal,
   onQuickSave,
@@ -103,6 +104,7 @@ export const DailyColumnsPage: React.FC<SharedDashboardPageProps> = ({
             onArchiveCompletedTasks={onArchiveCompletedTasks}
             onArchiveSingleDailyTask={onArchiveSingleDailyTask}
             onDeleteDailyTask={onDeleteDailyTask}
+            onDuplicateDailyTask={onDuplicateDailyTask}
             onToggleDayCompletion={onToggleDayCompletion}
             onOpenArchiveModal={onOpenArchiveModal}
             visibleColumnSlice={showAllDays ? undefined : [3, 7]}
