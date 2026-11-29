@@ -29,6 +29,7 @@ export const DailyColumnsPage: React.FC<SharedDashboardPageProps> = ({
   onClearCompletedTasks,
   onClearPendingTasks,
   onCarryOverUnfinishedTasks,
+  onSortWeekByPriority,
   archivedCount,
   onArchiveCompletedTasks,
   onArchiveSingleDailyTask,
@@ -95,6 +96,7 @@ export const DailyColumnsPage: React.FC<SharedDashboardPageProps> = ({
             onClearCompletedTasks={onClearCompletedTasks}
             onClearPendingTasks={onClearPendingTasks}
             onCarryOverUnfinishedTasks={onCarryOverUnfinishedTasks}
+            onSortWeekByPriority={onSortWeekByPriority}
             archivedCount={archivedCount}
             onArchiveCompletedTasks={onArchiveCompletedTasks}
             onArchiveSingleDailyTask={onArchiveSingleDailyTask}

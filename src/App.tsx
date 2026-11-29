@@ -39,6 +39,7 @@ import {
   clearCompletedWeekTasks,
   clearPendingWeekTasks,
   carryOverUnfinishedTasks,
+  sortWeekTasksByPriority,
   clearDetailedTasksByCompletion,
   formatWeekRangeFromDate,
   shouldTriggerDayCompleteConfetti,
@@ -1194,6 +1195,11 @@ export default function App() {
     }
   };
 
+  const handleSortWeekByPriority = () => {
+    setColumns((prev) => sortWeekTasksByPriority(prev));
+    handleExplicitSave('Sorted tasks by priority (High → Low, Pending first)');
+  };
+
   const handleToggleDetailedTask = (taskId: string) => {
     const targetTask = detailedTasks.find((t) => t.id === taskId);
     if (targetTask && !targetTask.completed) {
@@ -1451,6 +1457,7 @@ export default function App() {
     onClearCompletedTasks: handleClearCompletedTasks,
     onClearPendingTasks: handleClearPendingTasks,
     onCarryOverUnfinishedTasks: handleCarryOverUnfinishedTasks,
+    onSortWeekByPriority: handleSortWeekByPriority,
     onToggleDetailedTask: handleToggleDetailedTask,
     onCycleDetailedPriority: handleCycleDetailedPriority,
     onCycleDetailedStatus: handleCycleDetailedStatus,

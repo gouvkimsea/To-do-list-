@@ -11,6 +11,7 @@ import {
   FileText,
   Copy,
   Check,
+  Printer,
 } from 'lucide-react';
 import {
   DayColumn,
@@ -400,6 +401,29 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       <span>Download Markdown</span>
                     </button>
                   </div>
+                </div>
+
+                <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1] flex items-center gap-1.5">
+                      <Printer className="w-3.5 h-3.5 text-[#5A524A] dark:text-[#A8A199]" />
+                      <span>5. Print-Friendly Weekly Sheet / PDF</span>
+                    </div>
+                    <div className="text-xs text-[#8A8279] dark:text-[#9A9187]">
+                      Ink-saving layout with navigation &amp; dialogs automatically hidden
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      setTimeout(() => window.print(), 100);
+                    }}
+                    className="bg-[#FAF7F2] dark:bg-[#28231E] hover:bg-[#EFEBE4] dark:hover:bg-[#332C25] text-[#4A433C] dark:text-[#EDE8E1] border border-[#DDD5C7] dark:border-[#38332E] px-4 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    <span>Print / Save PDF</span>
+                  </button>
                 </div>
               </div>
             </div>

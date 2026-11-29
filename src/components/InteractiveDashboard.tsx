@@ -118,6 +118,7 @@ interface InteractiveDashboardProps {
   onClearCompletedTasks?: () => void;
   onClearPendingTasks?: () => void;
   onCarryOverUnfinishedTasks?: () => void;
+  onSortWeekByPriority?: () => void;
   onToggleGoalTask?: (view: 'month' | 'year', taskId: string) => void;
   onCycleGoalPriority?: (view: 'month' | 'year', taskId: string) => void;
   onCycleGoalStatus?: (view: 'month' | 'year', taskId: string) => void;
@@ -909,6 +910,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   onClearCompletedTasks,
   onClearPendingTasks,
   onCarryOverUnfinishedTasks,
+  onSortWeekByPriority,
   onToggleGoalTask,
   onCycleGoalPriority,
   onCycleGoalStatus,
@@ -1592,7 +1594,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
             </button>
           )}
 
-          {showBulkActions && (onClearCompletedTasks || onClearPendingTasks || onArchiveCompletedTasks || onCarryOverUnfinishedTasks) && (
+          {showBulkActions && (onClearCompletedTasks || onClearPendingTasks || onArchiveCompletedTasks || onCarryOverUnfinishedTasks || onSortWeekByPriority) && (
             <div ref={bulkMenuRef} className="relative">
               <button
                 type="button"
@@ -1639,6 +1641,25 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
                       </span>
                       <span className="text-[10px] font-bold bg-[#E3EDF7] text-[#355C85] px-2 py-0.5 rounded-full tabular-nums">
                         {carryOverInfo.count}
+                      </span>
+                    </button>
+                  )}
+
+                  {onSortWeekByPriority && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid={`${instancePrefix}-sort-priority-btn`}
+                      disabled={completionCounts.completedCount + completionCounts.pendingCount === 0}
+                      onClick={() => {
+                        onSortWeekByPriority();
+                        setBulkMenuOpen(false);
+                      }}
+                      className="w-full px-3.5 py-2 text-left text-xs font-semibold text-[#3B3530] hover:bg-[#F4EFE6] disabled:opacity-45 disabled:pointer-events-none flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                    >
+                      <span>Sort all days by priority</span>
+                      <span className="text-[10px] font-bold bg-[#EAE4F7] text-[#564385] px-2 py-0.5 rounded-full">
+                        High → Low
                       </span>
                     </button>
                   )}

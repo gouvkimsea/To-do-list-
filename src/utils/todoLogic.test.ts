@@ -38,6 +38,7 @@ import {
   clearPendingWeekTasks,
   countCarryOverCandidates,
   carryOverUnfinishedTasks,
+  sortWeekTasksByPriority,
   updateDailyTaskNotes,
   isKnownRoutePath,
   sanitizeTaskText,
@@ -1973,6 +1974,78 @@ test('countCarryOverCandidates and carryOverUnfinishedTasks move pending tasks f
   const mondayResult = carryOverUnfinishedTasks(columns, 'mon');
   assert.equal(mondayResult.movedCount, 0);
   assert.equal(mondayResult.targetDayName, 'Monday');
+});
+
+test('sortWeekTasksByPriority places pending High->Med->Low tasks before completed tasks and preserves empty slots', () => {
+  const columns = [
+    {
+      id: 'mon',
+      dayName: 'Monday',
+      dateLabel: 'Jun 8',
+      tasks: [
+        {
+          id: 't1',
+          text: 'Completed High',
+          completed: true,
+          priority: 'High' as const,
+          status: 'Done' as const,
+          category: 'Work' as const,
+        },
+        {
+          id: 't2',
+          text: 'Pending Low',
+          completed: false,
+          priority: 'Low' as const,
+          status: 'To Do' as const,
+          category: 'Personal' as const,
+        },
+        {
+          id: 't3',
+          text: '',
+          completed: false,
+          priority: 'Med' as const,
+          status: 'To Do' as const,
+          category: 'Personal' as const,
+        },
+        {
+          id: 't4',
+          text: 'Pending High',
+          completed: false,
+          priority: 'High' as const,
+          status: 'In Progress' as const,
+          category: 'Work' as const,
+        },
+        {
+          id: 't5',
+          text: 'Pending Med',
+          completed: false,
+          priority: 'Med' as const,
+          status: 'To Do' as const,
+          category: 'Health' as const,
+        },
+        {
+          id: 't6',
+          text: 'Completed Low',
+          completed: true,
+          priority: 'Low' as const,
+          status: 'Done' as const,
+          category: 'Home' as const,
+        },
+      ],
+    },
+  ];
+
+  const sorted = sortWeekTasksByPriority(columns);
+  const texts = sorted[0].tasks.map((t) => t.text);
+  assert.deepEqual(texts, [
+    'Pending High',
+    'Pending Med',
+    'Pending Low',
+    'Completed High',
+    'Completed Low',
+    '',
+  ]);
+  assert.equal(sorted[0].tasks.length, 6);
 });
 
 

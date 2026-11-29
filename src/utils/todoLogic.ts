@@ -1683,6 +1683,51 @@ export function carryOverUnfinishedTasks(
   };
 }
 
+const PRIORITY_SORT_WEIGHT: Record<Priority, number> = {
+  High: 0,
+  Med: 1,
+  Low: 2,
+};
+
+export function sortWeekTasksByPriority(columns: DayColumn[]): DayColumn[] {
+  return columns.map((col) => {
+    const activeTasks: DailyTask[] = [];
+    const emptySlots: DailyTask[] = [];
+
+    for (const task of col.tasks) {
+      const hasText = task.text.trim().length > 0 && task.text.trim() !== '—';
+      if (hasText) {
+        activeTasks.push(task);
+      } else {
+        emptySlots.push(task);
+      }
+    }
+
+    if (activeTasks.length <= 1 && emptySlots.length === col.tasks.length - activeTasks.length) {
+      // Still ensure active tasks sit above empty slots
+      return {
+        ...col,
+        tasks: [...activeTasks, ...emptySlots],
+      };
+    }
+
+    const sortedActive = [...activeTasks].sort((a, b) => {
+      if (a.completed !== b.completed) {
+        return a.completed ? 1 : -1;
+      }
+      const weightDiff =
+        (PRIORITY_SORT_WEIGHT[a.priority] ?? 1) -
+        (PRIORITY_SORT_WEIGHT[b.priority] ?? 1);
+      return weightDiff;
+    });
+
+    return {
+      ...col,
+      tasks: [...sortedActive, ...emptySlots],
+    };
+  });
+}
+
 export function clearDetailedTasksByCompletion(
   tasks: DetailedTask[],
   mode: 'completed' | 'pending'

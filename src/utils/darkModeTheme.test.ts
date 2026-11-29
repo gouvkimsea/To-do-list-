@@ -296,5 +296,34 @@ test('DownloadModal supports Copy Markdown to clipboard and InteractiveDashboard
   );
 });
 
+test('index.css defines print stylesheet and DownloadModal/InteractiveDashboard expose Print PDF and Priority Sort', () => {
+  assert.ok(
+    cssContent.includes('@media print'),
+    'index.css must include @media print stylesheet rules'
+  );
+  assert.ok(
+    cssContent.includes('html.dark,'),
+    'index.css print rules must reset dark mode background for crisp printing'
+  );
+
+  const downloadModalContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/DownloadModal.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    downloadModalContent.includes('Print / Save PDF'),
+    'DownloadModal must include Print / Save PDF action'
+  );
+
+  const dashboardContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/InteractiveDashboard.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    dashboardContent.includes('sort-priority-btn'),
+    'InteractiveDashboard bulk actions menu must include sort-priority-btn'
+  );
+});
+
 
 

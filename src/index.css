@@ -1031,3 +1031,38 @@ html[data-presentation-mode="true"] [data-browser-content-area="true"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   PRINT & PDF EXPORT STYLING
+   ========================================================================== */
+@media print {
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #1f1c18 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header,
+  nav,
+  [role="dialog"],
+  .no-print {
+    display: none !important;
+  }
+
+  .shadow-2xl,
+  .shadow-xl,
+  .shadow-lg,
+  .shadow-md,
+  [class*="shadow-[0_"] {
+    box-shadow: none !important;
+  }
+
+  [data-day-column="true"],
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
