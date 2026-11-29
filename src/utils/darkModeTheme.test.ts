@@ -340,5 +340,20 @@ test('InteractiveDashboard supports dynamic Month/Year headings and Goal Quick-A
   );
 });
 
+test('ArchiveModal exposes Export .md button for archived tasks', () => {
+  const archiveModalContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/ArchiveModal.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    archiveModalContent.includes('generateArchivedMarkdownExport'),
+    'ArchiveModal must use generateArchivedMarkdownExport utility'
+  );
+  assert.ok(
+    archiveModalContent.includes('archive-export-markdown-btn'),
+    'ArchiveModal must expose Export .md button'
+  );
+});
+
 
 

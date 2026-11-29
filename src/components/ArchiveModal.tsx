@@ -9,6 +9,7 @@ import {
   Calendar,
   FileText,
   Sparkles,
+  Download,
 } from 'lucide-react';
 import {
   ArchivedTask,
@@ -16,6 +17,7 @@ import {
   ThemeId,
   THEMES,
   filterArchivedTasks,
+  generateArchivedMarkdownExport,
 } from '../utils/todoLogic';
 import { PRIORITY_PILL_STYLES } from './InteractiveDashboard';
 
@@ -78,6 +80,19 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
   if (!isOpen) return null;
 
   const filteredTasks = filterArchivedTasks(archivedTasks, searchQuery);
+
+  const handleExportArchiveMarkdown = () => {
+    const md = generateArchivedMarkdownExport(archivedTasks);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'archived-tasks.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div
@@ -365,6 +380,16 @@ export const ArchiveModal: React.FC<ArchiveModalProps> = ({
                 >
                   <RotateCcw className="w-3 h-3 text-[#4A8B63] dark:text-[#74D69B]" />
                   <span>Restore All ({archivedTasks.length})</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleExportArchiveMarkdown}
+                  data-testid="archive-export-markdown-btn"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-[#231F1C] hover:bg-[#F4EFE6] dark:hover:bg-[#2D2823] border border-[#D8CFC2] dark:border-[#38332E] text-[#564385] dark:text-[#C9BDF5] text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  <Download className="w-3 h-3" />
+                  <span>Export .md</span>
                 </button>
 
                 <button

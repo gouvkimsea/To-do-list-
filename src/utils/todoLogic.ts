@@ -3213,6 +3213,49 @@ export function generateMarkdownExport(
   return lines.join('\n');
 }
 
+export function generateArchivedMarkdownExport(
+  archivedTasks: ArchivedTask[]
+): string {
+  if (!archivedTasks || archivedTasks.length === 0) {
+    return '# Archived Completed Tasks\n\n_No archived tasks yet._';
+  }
+
+  const lines: string[] = [
+    '# Archived Completed Tasks',
+    '',
+    `> **Total Archived**: ${archivedTasks.length} completed task${archivedTasks.length === 1 ? '' : 's'}`,
+    '',
+    '---',
+    '',
+  ];
+
+  archivedTasks.forEach((item) => {
+    const text = (item.text || '').trim();
+    if (!text) return;
+    const priorityTag = `\`[${item.priority}]\``;
+    const categoryTag = item.category ? `#${item.category.toLowerCase()}` : '';
+    const sourceTag = item.sourceLabel ? `*(from ${item.sourceLabel})*` : '';
+    const tags = [priorityTag, categoryTag, sourceTag]
+      .filter(Boolean)
+      .join(' ');
+
+    lines.push(`- [x] ${text} ${tags}`.trimEnd());
+
+    if (item.notes && item.notes.trim().length > 0) {
+      const noteLines = item.notes.trim().split(/\r?\n/);
+      noteLines.forEach((nLine, idx) => {
+        if (idx === 0) {
+          lines.push(`  - Notes: ${nLine}`);
+        } else {
+          lines.push(`    ${nLine}`);
+        }
+      });
+    }
+  });
+
+  return lines.join('\n');
+}
+
 export function generateStandaloneHtmlExport(
   columns: DayColumn[],
   activeTheme: ThemeId,

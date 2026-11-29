@@ -49,6 +49,7 @@ import {
   sanitizeCsvCell,
   generateCsvExport,
   generateMarkdownExport,
+  generateArchivedMarkdownExport,
   generateStandaloneHtmlExport,
   parsePersistedDashboardState,
   isValidDashboardBackup,
@@ -2071,6 +2072,33 @@ test('formatMonthYearFromDate and addGoalTask format dynamic headers and support
   assert.equal(added.addedTask?.category, 'Work');
   assert.equal(added.addedTask?.priority, 'High');
   assert.equal(added.goals.length, initial.length + 1);
+});
+
+test('generateArchivedMarkdownExport formats archived accomplishments log with source labels and notes', () => {
+  assert.equal(
+    generateArchivedMarkdownExport([]),
+    '# Archived Completed Tasks\n\n_No archived tasks yet._'
+  );
+
+  const md = generateArchivedMarkdownExport([
+    {
+      archiveId: 'arch-1',
+      originalTaskId: 'mon-1',
+      text: 'Finalize Q3 OKRs',
+      priority: 'High',
+      category: 'Work',
+      sourceType: 'daily',
+      sourceDayId: 'mon',
+      sourceLabel: 'Monday (Jun 8)',
+      archivedAt: '2026-06-08T18:00:00.000Z',
+      notes: 'Shared with engineering leads',
+    },
+  ]);
+
+  assert.ok(md.includes('# Archived Completed Tasks'));
+  assert.ok(md.includes('> **Total Archived**: 1 completed task'));
+  assert.ok(md.includes('- [x] Finalize Q3 OKRs `[High]` #work *(from Monday (Jun 8))*'));
+  assert.ok(md.includes('  - Notes: Shared with engineering leads'));
 });
 
 
