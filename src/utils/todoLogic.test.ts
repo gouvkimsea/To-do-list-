@@ -45,6 +45,7 @@ import {
   reorderOrMoveDailyTask,
   buildWeeklyProgressTrends,
   buildCategoryBreakdown,
+  buildPriorityBreakdown,
   countWeekTasksByCompletion,
   clearCompletedWeekTasks,
   clearPendingWeekTasks,
@@ -2248,6 +2249,22 @@ test('filterDayColumnsByCompletion and generateStandupSummary hide completed tas
 
   const emptyStandup = generateStandupSummary([], 'Empty');
   assert.equal(emptyStandup, 'Weekly Standup (Empty)\nNo tasks scheduled yet.');
+});
+
+test('buildPriorityBreakdown aggregates active weekly tasks in High->Med->Low order', () => {
+  const columns = createInitialWeekColumns();
+  const breakdown = buildPriorityBreakdown(columns);
+  assert.deepEqual(
+    breakdown.map((b) => b.priority),
+    ['High', 'Med', 'Low']
+  );
+  for (const item of breakdown) {
+    assert.ok(item.total > 0);
+    assert.equal(
+      item.completionRate,
+      Math.round((item.completed / item.total) * 100)
+    );
+  }
 });
 
 

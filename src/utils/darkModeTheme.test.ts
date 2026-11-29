@@ -437,6 +437,15 @@ test('ArchiveModal exposes category filter pills and InteractiveDashboard suppor
     downloadContent.includes('copy-standup-btn'),
     'DownloadModal must expose Copy Standup Summary button'
   );
+
+  const chartContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/WeeklyProgressTrendsChart.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    chartContent.includes('trends-priority-breakdown'),
+    'WeeklyProgressTrendsChart must render trends-priority-breakdown strip'
+  );
 });
 
 

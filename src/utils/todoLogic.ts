@@ -3295,6 +3295,46 @@ export function buildCategoryBreakdown(
     .sort((a, b) => b.total - a.total || a.category.localeCompare(b.category));
 }
 
+export interface PriorityBreakdownItem {
+  priority: Priority;
+  total: number;
+  completed: number;
+  completionRate: number;
+}
+
+export function buildPriorityBreakdown(
+  columns: DayColumn[]
+): PriorityBreakdownItem[] {
+  const order: Priority[] = ['High', 'Med', 'Low'];
+  const counts: Record<Priority, { total: number; completed: number }> = {
+    High: { total: 0, completed: 0 },
+    Med: { total: 0, completed: 0 },
+    Low: { total: 0, completed: 0 },
+  };
+
+  for (const col of columns) {
+    for (const task of col.tasks) {
+      const hasText = task.text.trim().length > 0 && task.text.trim() !== '—';
+      if (!hasText) continue;
+      const prio = task.priority || 'Med';
+      counts[prio].total += 1;
+      if (task.completed) counts[prio].completed += 1;
+    }
+  }
+
+  return order
+    .filter((p) => counts[p].total > 0)
+    .map((priority) => {
+      const { total, completed } = counts[priority];
+      return {
+        priority,
+        total,
+        completed,
+        completionRate: total === 0 ? 0 : Math.round((completed / total) * 100),
+      };
+    });
+}
+
 export function sanitizeTaskText(raw: string, maxLength = 240): string {
   if (typeof raw !== 'string') return '';
   return raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, maxLength);

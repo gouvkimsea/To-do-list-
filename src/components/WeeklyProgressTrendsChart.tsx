@@ -12,11 +12,19 @@ import {
 import {
   CATEGORY_BADGE_STYLES,
   DayColumn,
+  Priority,
   ThemeId,
   THEMES,
   buildCategoryBreakdown,
+  buildPriorityBreakdown,
   buildWeeklyProgressTrends,
 } from '../utils/todoLogic';
+
+const PRIORITY_BADGE_STYLES: Record<Priority, { bg: string; text: string }> = {
+  High: { bg: '#FCE0DD', text: '#A8423B' },
+  Med: { bg: '#FDF1D6', text: '#8C6A23' },
+  Low: { bg: '#E3F1E6', text: '#265D36' },
+};
 
 interface WeeklyProgressTrendsChartProps {
   columns: DayColumn[];
@@ -37,6 +45,11 @@ export const WeeklyProgressTrendsChart: React.FC<
 
   const categoryBreakdown = useMemo(
     () => buildCategoryBreakdown(columns),
+    [columns]
+  );
+
+  const priorityBreakdown = useMemo(
+    () => buildPriorityBreakdown(columns),
     [columns]
   );
 
@@ -220,6 +233,36 @@ export const WeeklyProgressTrendsChart: React.FC<
                 }}
               >
                 <span>{item.category}</span>
+                <span className="opacity-80">
+                  {item.completed}/{item.total} ({item.completionRate}%)
+                </span>
+              </span>
+            );
+          })}
+        </div>
+      )}
+
+      {priorityBreakdown.length > 0 && (
+        <div
+          data-testid="trends-priority-breakdown"
+          className="mt-2.5 flex flex-wrap items-center gap-2"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A8279] dark:text-[#9A9187] mr-1">
+            By Priority:
+          </span>
+          {priorityBreakdown.map((item) => {
+            const pStyle = PRIORITY_BADGE_STYLES[item.priority];
+            return (
+              <span
+                key={item.priority}
+                data-priority-pill={item.priority}
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums"
+                style={{
+                  backgroundColor: pStyle.bg,
+                  color: pStyle.text,
+                }}
+              >
+                <span>{item.priority}</span>
                 <span className="opacity-80">
                   {item.completed}/{item.total} ({item.completionRate}%)
                 </span>
