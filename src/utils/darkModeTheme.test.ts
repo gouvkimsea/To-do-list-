@@ -420,6 +420,10 @@ test('ArchiveModal exposes category filter pills and InteractiveDashboard suppor
     dashboardContent.includes('-duplicate-task-'),
     'InteractiveDashboard must render duplicate task button on daily task rows'
   );
+  assert.ok(
+    dashboardContent.includes('-priority-filter-'),
+    'InteractiveDashboard must render High/Med/Low priority filter pills'
+  );
 });
 
 

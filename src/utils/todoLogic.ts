@@ -2579,6 +2579,45 @@ export function filterDayColumnsByCategory(
   }));
 }
 
+export function filterTasksByPriority<
+  T extends { text: string; priority: Priority }
+>(tasks: T[], priority: Priority | 'All'): T[] {
+  if (priority === 'All') return tasks;
+  return tasks.filter(
+    (t) =>
+      t.text.trim().length > 0 &&
+      t.text.trim() !== '—' &&
+      t.priority === priority
+  );
+}
+
+export function filterDayColumnsByPriority(
+  columns: DayColumn[],
+  priority: Priority | 'All'
+): DayColumn[] {
+  if (priority === 'All') return columns;
+  return columns.map((col) => ({
+    ...col,
+    tasks: filterTasksByPriority(col.tasks, priority),
+  }));
+}
+
+export function countTasksByPriority(
+  tasks: Array<{ text: string; priority: Priority }>
+): Record<Priority, number> {
+  const counts: Record<Priority, number> = {
+    High: 0,
+    Med: 0,
+    Low: 0,
+  };
+  for (const t of tasks) {
+    if (t.text.trim().length > 0 && t.text.trim() !== '—') {
+      counts[t.priority] = (counts[t.priority] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
+
 export function countTasksByCategory(
   tasks: Array<{ text: string; category: TaskCategory }>
 ): Record<TaskCategory, number> {

@@ -28,6 +28,9 @@ import {
   formatMonthYearFromDate,
   filterDayColumnsByKeyword,
   filterDetailedTasksByKeyword,
+  filterDayColumnsByPriority,
+  filterTasksByPriority,
+  countTasksByPriority,
   countMatchingTasks,
   formatVoiceTranscript,
   isSpeechRecognitionSupported,
@@ -2208,6 +2211,20 @@ test('duplicateDailyTask clones task metadata as pending and filterArchivedTasks
   assert.equal(filterArchivedTasks(archived, '', 'Finance').length, 1);
   assert.equal(filterArchivedTasks(archived, '', 'Work').length, 0);
   assert.equal(filterArchivedTasks(archived, 'run', 'Health').length, 1);
+});
+
+test('filterDayColumnsByPriority, filterTasksByPriority, and countTasksByPriority filter and count by High/Med/Low', () => {
+  const columns = createInitialWeekColumns();
+  const allTasks = columns.flatMap((c) => c.tasks);
+  const counts = countTasksByPriority(allTasks);
+  assert.ok(counts.High > 0 && counts.Med > 0 && counts.Low > 0);
+
+  const highOnlyCols = filterDayColumnsByPriority(columns, 'High');
+  const highTasks = highOnlyCols.flatMap((c) => c.tasks);
+  assert.equal(highTasks.length, counts.High);
+  assert.equal(highTasks.every((t) => t.priority === 'High'), true);
+
+  assert.equal(filterTasksByPriority(allTasks, 'All').length, allTasks.length);
 });
 
 

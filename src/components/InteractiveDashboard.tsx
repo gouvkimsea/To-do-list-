@@ -62,14 +62,17 @@ import {
   countCarryOverCandidates,
   countMatchingTasks,
   countTasksByCategory,
+  countTasksByPriority,
   countWeekTasksByCompletion,
   cycleCategory,
   cyclePriority,
   cycleRecurringInterval,
   filterDayColumnsByCategory,
+  filterDayColumnsByPriority,
   filterDayColumnsByKeyword,
   filterDetailedTasksByKeyword,
   filterTasksByCategory,
+  filterTasksByPriority,
   formatMonthYearFromDate,
   getTaskMatchDetail,
   isDayAllDone,
@@ -979,6 +982,9 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   const [activeTagFilter, setActiveTagFilter] = useState<'All' | TaskCategory>(
     'All'
   );
+  const [activePriorityFilter, setActivePriorityFilter] = useState<
+    'All' | Priority
+  >('All');
   const [mobileDayFilter, setMobileDayFilter] = useState<string | 'all'>('all');
   const [quickAddValues, setQuickAddValues] = useState<Record<string, string>>(
     {}
@@ -999,7 +1005,8 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   const bulkMenuRef = useRef<HTMLDivElement>(null);
   const carryOverInfo = useMemo(() => countCarryOverCandidates(columns), [columns]);
 
-  const isFiltering = isSearching || activeTagFilter !== 'All';
+  const isFiltering =
+    isSearching || activeTagFilter !== 'All' || activePriorityFilter !== 'All';
   const dndActive =
     enableDragAndDrop && Boolean(onReorderOrMoveDailyTask) && !isFiltering;
 
@@ -1157,13 +1164,21 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
     ? filterDayColumnsByKeyword(columns, searchQuery)
     : columns;
 
-  const filteredColumns =
+  const categoryFilteredColumns =
     activeTagFilter !== 'All'
       ? filterDayColumnsByCategory(keywordFilteredColumns, activeTagFilter)
       : keywordFilteredColumns;
 
+  const filteredColumns =
+    activePriorityFilter !== 'All'
+      ? filterDayColumnsByPriority(categoryFilteredColumns, activePriorityFilter)
+      : categoryFilteredColumns;
+
   const displayedColumns =
-    visibleColumnSlice && !isSearching && activeTagFilter === 'All'
+    visibleColumnSlice &&
+    !isSearching &&
+    activeTagFilter === 'All' &&
+    activePriorityFilter === 'All'
       ? filteredColumns.slice(visibleColumnSlice[0], visibleColumnSlice[1])
       : filteredColumns;
 
@@ -1175,6 +1190,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
       : columns.flatMap((c) => c.tasks);
 
   const categoryCounts = countTasksByCategory(activeTasksForTagCounts);
+  const priorityCounts = countTasksByPriority(activeTasksForTagCounts);
   const totalActiveTaggedTasks = Object.values(categoryCounts).reduce(
     (sum, c) => sum + c,
     0
@@ -1189,10 +1205,14 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
     const keywordGoals = isSearching
       ? filterDetailedTasksByKeyword(goals, searchQuery)
       : goals;
-    const filteredGoals =
+    const categoryGoals =
       activeTagFilter !== 'All'
         ? filterTasksByCategory(keywordGoals, activeTagFilter)
         : keywordGoals;
+    const filteredGoals =
+      activePriorityFilter !== 'All'
+        ? filterTasksByPriority(categoryGoals, activePriorityFilter)
+        : categoryGoals;
 
     const completedCount = goals.filter(
       (g) => g.completed && g.text.trim().length > 0
@@ -1900,10 +1920,48 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
               </button>
             );
           })}
-          {activeTagFilter !== 'All' && (
+          <span className="text-[10px] font-bold tracking-wider uppercase text-[#8A8279] ml-1.5 mr-0.5 shrink-0 border-l border-[#DED8CE] dark:border-[#38332E] pl-2">
+            PRIORITY
+          </span>
+          {(['High', 'Med', 'Low'] as const).map((prio) => {
+            const isSelected = activePriorityFilter === prio;
+            const count = priorityCounts[prio] ?? 0;
+            const pStyle = PRIORITY_PILL_STYLES[prio];
+            return (
+              <button
+                key={prio}
+                type="button"
+                onClick={() =>
+                  setActivePriorityFilter((prev) => (prev === prio ? 'All' : prio))
+                }
+                aria-pressed={isSelected}
+                data-testid={`${instancePrefix}-priority-filter-${prio}`}
+                data-priority-pill={prio}
+                title={`Filter by ${prio} priority (${count} task${
+                  count === 1 ? '' : 's'
+                })`}
+                className={`px-2 py-1 rounded text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 leading-none tabular-nums touch-manipulation ${
+                  isSelected
+                    ? 'ring-2 ring-[#2F2B28]/45 scale-105 shadow-2xs'
+                    : 'opacity-85 hover:opacity-100'
+                }`}
+                style={{
+                  backgroundColor: pStyle.bg,
+                  color: pStyle.text,
+                }}
+              >
+                {prio} ({count})
+              </button>
+            );
+          })}
+
+          {(activeTagFilter !== 'All' || activePriorityFilter !== 'All') && (
             <button
               type="button"
-              onClick={() => setActiveTagFilter('All')}
+              onClick={() => {
+                setActiveTagFilter('All');
+                setActivePriorityFilter('All');
+              }}
               data-testid={`${instancePrefix}-tag-filter-reset`}
               className="text-[10px] font-semibold text-[#8A8279] hover:text-[#2F2B28] underline ml-1 cursor-pointer whitespace-nowrap shrink-0 touch-manipulation"
             >
