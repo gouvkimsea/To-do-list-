@@ -63,6 +63,8 @@ import {
   generateMarkdownExport,
   generateArchivedMarkdownExport,
   generateStandupSummary,
+  escapeIcsText,
+  generateIcsExport,
   generateStandaloneHtmlExport,
   parsePersistedDashboardState,
   isValidDashboardBackup,
@@ -2276,6 +2278,20 @@ test('findMostProductiveDay returns the highest-completion day or null when none
 
   const emptyTop = findMostProductiveDay([]);
   assert.equal(emptyTop, null);
+});
+
+test('escapeIcsText and generateIcsExport emit RFC 5545 VCALENDAR with pending weekly tasks', () => {
+  assert.equal(escapeIcsText('Meet; Bob, Jr.\nRoom 2'), 'Meet\\; Bob\\, Jr.\\nRoom 2');
+
+  const columns = createInitialWeekColumns();
+  const ics = generateIcsExport(columns, '2026-06-11');
+  assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0'));
+  assert.ok(ics.includes('BEGIN:VEVENT\r\n'));
+  assert.ok(ics.includes('DTSTART;VALUE=DATE:20260609')); // Tuesday Jun 9 has pending tasks
+  assert.ok(ics.endsWith('END:VCALENDAR'));
+
+  // Completed Monday tasks are excluded from pending calendar export
+  assert.equal(ics.includes('Check emails'), false);
 });
 
 

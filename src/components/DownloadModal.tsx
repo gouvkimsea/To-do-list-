@@ -12,6 +12,7 @@ import {
   Copy,
   Check,
   Printer,
+  Calendar,
 } from 'lucide-react';
 import {
   DayColumn,
@@ -20,6 +21,7 @@ import {
   generateStandaloneHtmlExport,
   generateMarkdownExport,
   generateStandupSummary,
+  generateIcsExport,
 } from '../utils/todoLogic';
 
 interface DownloadModalProps {
@@ -29,6 +31,7 @@ interface DownloadModalProps {
   columns: DayColumn[];
   activeTheme: ThemeId;
   weekRangeLabel: string;
+  selectedDate?: string;
   onExportCsv: () => void;
   onExportJsonBackup?: () => void;
   onImportJsonBackup?: (rawJson: string) => boolean;
@@ -41,6 +44,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   columns,
   activeTheme,
   weekRangeLabel,
+  selectedDate,
   onExportCsv,
   onExportJsonBackup,
   onImportJsonBackup,
@@ -114,6 +118,21 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     setDownloadedItem('weekly-tasks.md');
+    setImportError(null);
+  };
+
+  const handleDownloadIcs = () => {
+    const icsContent = generateIcsExport(columns, selectedDate);
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'weekly-tasks.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setDownloadedItem('Exported weekly-tasks.ics for Google/Apple/Outlook Calendar!');
     setImportError(null);
   };
 
@@ -462,6 +481,27 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print / Save PDF</span>
+                  </button>
+                </div>
+
+                <div className="bg-white dark:bg-[#231F1C] border border-[#E8E2D8] dark:border-[#38332E] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="text-sm font-bold text-[#2F2B28] dark:text-[#EDE8E1] flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#5A524A] dark:text-[#A8A199]" />
+                      <span>6. Calendar Sync (.ics)</span>
+                    </div>
+                    <div className="text-xs text-[#8A8279] dark:text-[#9A9187]">
+                      Import pending weekly tasks into Google, Apple, or Outlook Calendar
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadIcs}
+                    data-testid="download-ics-btn"
+                    className="bg-[#355C85] hover:bg-[#2A496A] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>Export .ics</span>
                   </button>
                 </div>
               </div>

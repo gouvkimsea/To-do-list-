@@ -30,7 +30,7 @@ A production-ready, interactive, and self-saving Weekly, Monthly, and Yearly To-
   - One-click **Sort by Priority** bulk action to float High-priority unfinished tasks to the top of each day.
   - Optional Web Audio completion bell with mute toggle.
 - **Offline & Self-Saving**: Instant `localStorage` auto-persistence with graceful corrupted-data recovery and built-in ErrorBoundary.
-- **Export & Backup**: One-click Markdown Daily Agenda checklist (`.md` download & copy to clipboard), CSV spreadsheet export (`.csv`), full JSON state backup/restore (`.json`), Print-Friendly Weekly Sheet / PDF (`@media print`), and standalone self-saving offline HTML export (`my-tasks.html`).
+- **Export & Backup**: One-click Markdown Daily Agenda checklist (`.md` download & copy to clipboard), plain-text Standup summary, iCalendar sync (`.ics`), CSV spreadsheet export (`.csv`), full JSON state backup/restore (`.json`), Print-Friendly Weekly Sheet / PDF (`@media print`), and standalone self-saving offline HTML export (`my-tasks.html`).
 - **PWA & Production Ready**: Web app manifest, offline service worker (`/sw.js`) with asset precaching, SEO Open Graph / Twitter meta tags, responsive typography, and cross-platform SPA routing support.
 
 ---
@@ -67,7 +67,7 @@ Starts the local development server at `http://localhost:3000`.
 npm test
 ```
 
-Runs the test suite (140 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, task rollover, priority sorting & filtering, Hide Done focus filter, goal quick-add, clearing & deletion, single-task duplication & deletion, full-day toggles, category, priority & top-day analytics, archive filtering & exports, undo/redo, centralized theme tokens, print styles, PWA caching, inline priority shortcuts, modal and page dark surfaces, Markdown & Standup exports, and CSV exports.
+Runs the test suite (141 unit tests) covering state management, audio synthesis, fullscreen APIs, Pomodoro logic, recurring tasks, task rollover, priority sorting & filtering, Hide Done focus filter, goal quick-add, clearing & deletion, single-task duplication & deletion, full-day toggles, category, priority & top-day analytics, archive filtering & exports, undo/redo, centralized theme tokens, print styles, PWA caching, inline priority shortcuts, modal and page dark surfaces, Markdown, Standup, ICS calendar & CSV exports.
 
 ### Typecheck & Linting
 

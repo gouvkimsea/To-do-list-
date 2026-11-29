@@ -454,6 +454,10 @@ test('ArchiveModal exposes category filter pills and InteractiveDashboard suppor
     dashboardContent.includes('-clear-done-btn'),
     'InteractiveDashboard must expose Clear Done button in Month/Year goal views'
   );
+  assert.ok(
+    downloadContent.includes('download-ics-btn'),
+    'DownloadModal must expose Calendar Sync (.ics) export button'
+  );
 });
 
 

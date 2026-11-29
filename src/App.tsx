@@ -1907,6 +1907,7 @@ export default function App() {
           columns={columns}
           activeTheme={activeTheme}
           weekRangeLabel={weekRangeLabel}
+          selectedDate={selectedDate}
           onExportCsv={handleExportCsv}
           onExportJsonBackup={handleExportJsonBackup}
           onImportJsonBackup={handleImportJsonBackup}

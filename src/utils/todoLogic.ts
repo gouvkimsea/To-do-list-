@@ -3478,6 +3478,80 @@ export function generateStandupSummary(
   return lines.join('\n');
 }
 
+export function escapeIcsText(raw: string): string {
+  return (raw || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+export function generateIcsExport(
+  columns: DayColumn[],
+  selectedDate = '2026-06-11'
+): string {
+  const parsed = new Date(`${selectedDate}T12:00:00`);
+  const baseDate = Number.isNaN(parsed.getTime())
+    ? new Date('2026-06-11T12:00:00')
+    : parsed;
+  const dayOfWeek = baseDate.getDay();
+  const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  const monday = new Date(baseDate);
+  monday.setDate(baseDate.getDate() + diffToMonday);
+
+  const formatYmd = (d: Date): string => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}${m}${day}`;
+  };
+
+  const dtStamp = `${formatYmd(baseDate)}T090000Z`;
+  const lines: string[] = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Interactive Weekly To-Do List//EN',
+    'CALSCALE:GREGORIAN',
+  ];
+
+  columns.forEach((col, colIdx) => {
+    const eventDate = new Date(monday);
+    eventDate.setDate(monday.getDate() + colIdx);
+    const nextDate = new Date(eventDate);
+    nextDate.setDate(eventDate.getDate() + 1);
+
+    const startYmd = formatYmd(eventDate);
+    const endYmd = formatYmd(nextDate);
+
+    col.tasks.forEach((t) => {
+      const text = t.text ? t.text.trim() : '';
+      if (!text || text === '—' || t.completed) return;
+
+      const summary = escapeIcsText(`[${t.priority}] ${text}`);
+      const descParts = [`Priority: ${t.priority}`, `Category: ${t.category}`];
+      if (t.notes && t.notes.trim()) {
+        descParts.push(`Notes: ${t.notes.trim()}`);
+      }
+      const description = escapeIcsText(descParts.join('\n'));
+
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:${t.id}-${startYmd}@interactive-todo`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART;VALUE=DATE:${startYmd}`,
+        `DTEND;VALUE=DATE:${endYmd}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${description}`,
+        `CATEGORIES:${escapeIcsText(t.category)}`,
+        'END:VEVENT'
+      );
+    });
+  });
+
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+
 export function generateMarkdownExport(
   columns: DayColumn[],
   activeTheme: ThemeId = 'terracotta',
