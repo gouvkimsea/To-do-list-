@@ -68,6 +68,7 @@ import {
   filterDayColumnsByKeyword,
   filterDetailedTasksByKeyword,
   filterTasksByCategory,
+  formatMonthYearFromDate,
   getTaskMatchDetail,
   isDayAllDone,
   sanitizeTaskText,
@@ -124,6 +125,11 @@ interface InteractiveDashboardProps {
   onCycleGoalStatus?: (view: 'month' | 'year', taskId: string) => void;
   onCycleGoalCategory?: (view: 'month' | 'year', taskId: string) => void;
   onUpdateGoalText?: (view: 'month' | 'year', taskId: string, text: string) => void;
+  onAddGoalTask?: (
+    view: 'month' | 'year',
+    rawText: string,
+    options?: { category?: TaskCategory; priority?: Priority }
+  ) => void;
   visibleColumnSlice?: [number, number];
   compact?: boolean;
   instancePrefix?: string;
@@ -916,6 +922,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   onCycleGoalStatus,
   onCycleGoalCategory,
   onUpdateGoalText,
+  onAddGoalTask,
   visibleColumnSlice,
   compact = false,
   instancePrefix = 'main',
@@ -934,6 +941,9 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   const [quickAddValues, setQuickAddValues] = useState<Record<string, string>>(
     {}
   );
+  const [goalQuickAddValues, setGoalQuickAddValues] = useState<
+    Record<'month' | 'year', string>
+  >({ month: '', year: '' });
   const [quickAddCategories, setQuickAddCategories] = useState<
     Record<string, TaskCategory>
   >({});
@@ -1133,6 +1143,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
   );
 
   const renderGoalView = (mode: 'month' | 'year', goals: DetailedTask[]) => {
+    const { monthLabel, yearLabel } = formatMonthYearFromDate(selectedDate);
     const keywordGoals = isSearching
       ? filterDetailedTasksByKeyword(goals, searchQuery)
       : goals;
@@ -1160,7 +1171,7 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
               {mode === 'month' ? 'MONTHLY GOALS & TASKS' : 'YEARLY GOALS'}
             </span>
             <h4 className="text-base font-bold text-[#2F2B28] dark:text-[#EDE8E1]">
-              {mode === 'month' ? 'June 2026' : '2026'}
+              {mode === 'month' ? monthLabel : yearLabel}
             </h4>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
@@ -1336,6 +1347,44 @@ export const InteractiveDashboard: React.FC<InteractiveDashboardProps> = ({
               </div>
             ))}
           </div>
+        )}
+
+        {onAddGoalTask && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const raw = (goalQuickAddValues[mode] || '').trim();
+              if (!raw) return;
+              onAddGoalTask(mode, raw, {
+                category: activeTagFilter !== 'All' ? activeTagFilter : 'Personal',
+              });
+              setGoalQuickAddValues((prev) => ({ ...prev, [mode]: '' }));
+            }}
+            className="mt-3 flex items-center gap-2 bg-[#FAF8F5] dark:bg-[#231F1C] border border-[#E6DFD5] dark:border-[#38332E] rounded-xl px-3 py-2"
+          >
+            <input
+              type="text"
+              data-testid={`${instancePrefix}-${mode}-goal-quick-add-input`}
+              value={goalQuickAddValues[mode] || ''}
+              onChange={(e) =>
+                setGoalQuickAddValues((prev) => ({
+                  ...prev,
+                  [mode]: e.target.value,
+                }))
+              }
+              placeholder={`Add ${mode === 'month' ? 'monthly' : 'yearly'} goal... (supports #tag, !high)`}
+              aria-label={`Add ${mode === 'month' ? 'monthly' : 'yearly'} goal`}
+              className="flex-1 bg-transparent text-xs text-[#2F2B28] dark:text-[#EDE8E1] placeholder:text-[#A59E95] dark:placeholder:text-[#787067] focus:outline-none min-w-0"
+            />
+            <button
+              type="submit"
+              data-testid={`${instancePrefix}-${mode}-goal-quick-add-btn`}
+              disabled={!(goalQuickAddValues[mode] || '').trim()}
+              className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#2F2B28] dark:bg-[#FAF6F0] text-white dark:text-[#141210] disabled:opacity-40 transition-opacity cursor-pointer shrink-0"
+            >
+              + Add Goal
+            </button>
+          </form>
         )}
       </div>
     );

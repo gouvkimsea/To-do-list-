@@ -414,6 +414,35 @@ export function formatWeekRangeFromDate(dateStr: string): {
   return { rangeLabel, dayDates };
 }
 
+export function formatMonthYearFromDate(dateStr: string): {
+  monthLabel: string;
+  yearLabel: string;
+} {
+  const parsed = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(parsed.getTime())) {
+    return { monthLabel: 'June 2026', yearLabel: '2026' };
+  }
+  const fullMonths = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  const year = parsed.getFullYear();
+  return {
+    monthLabel: `${fullMonths[parsed.getMonth()]} ${year}`,
+    yearLabel: String(year),
+  };
+}
+
 export function createInitialWeekColumns(): DayColumn[] {
   return [
     {
@@ -1429,6 +1458,61 @@ export function createInitialYearlyGoals(): DetailedTask[] {
     { id: 'y-9', text: 'Get a promotion', completed: false, priority: 'High', status: 'In Progress', category: 'Work' },
     { id: 'y-10', text: 'Volunteer at local shelter', completed: true, priority: 'Low', status: 'Done', category: 'Personal' },
   ];
+}
+
+export function addGoalTask(
+  goals: DetailedTask[],
+  rawText: string,
+  options?: {
+    category?: TaskCategory;
+    priority?: Priority;
+    prefix?: 'm' | 'y';
+  }
+): { goals: DetailedTask[]; addedTask: DetailedTask | null } {
+  const { cleanText, category, priority } = parseQuickTaskTag(rawText);
+  const sanitized = sanitizeTaskText(cleanText);
+  if (!sanitized) {
+    return { goals, addedTask: null };
+  }
+
+  const resolvedCategory: TaskCategory =
+    category ?? options?.category ?? 'Personal';
+  const resolvedPriority: Priority =
+    priority ?? options?.priority ?? 'Med';
+  const prefix = options?.prefix ?? 'm';
+
+  const emptyIndex = goals.findIndex(
+    (g) => g.text.trim().length === 0 || g.text.trim() === '—'
+  );
+
+  if (emptyIndex !== -1) {
+    const updatedGoal: DetailedTask = {
+      ...goals[emptyIndex],
+      text: sanitized,
+      completed: false,
+      status: 'To Do',
+      priority: resolvedPriority,
+      category: resolvedCategory,
+    };
+    const nextGoals = goals.map((g, idx) =>
+      idx === emptyIndex ? updatedGoal : g
+    );
+    return { goals: nextGoals, addedTask: updatedGoal };
+  }
+
+  const newGoal: DetailedTask = {
+    id: `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    text: sanitized,
+    completed: false,
+    priority: resolvedPriority,
+    status: 'To Do',
+    category: resolvedCategory,
+  };
+
+  return {
+    goals: [...goals, newGoal],
+    addedTask: newGoal,
+  };
 }
 
 export function updateDailyTaskNotes(

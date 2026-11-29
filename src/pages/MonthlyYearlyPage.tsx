@@ -27,6 +27,7 @@ export const MonthlyYearlyPage: React.FC<SharedDashboardPageProps> = ({
   onCycleGoalStatus,
   onCycleGoalCategory,
   onUpdateGoalText,
+  onAddGoalTask,
 }) => {
   return (
     <section
@@ -79,6 +80,7 @@ export const MonthlyYearlyPage: React.FC<SharedDashboardPageProps> = ({
                     onCycleGoalStatus={onCycleGoalStatus}
                     onCycleGoalCategory={onCycleGoalCategory}
                     onUpdateGoalText={onUpdateGoalText}
+                    onAddGoalTask={onAddGoalTask}
                     compact
                     instancePrefix="monthly-preview"
                   />
@@ -120,6 +122,7 @@ export const MonthlyYearlyPage: React.FC<SharedDashboardPageProps> = ({
                     onCycleGoalStatus={onCycleGoalStatus}
                     onCycleGoalCategory={onCycleGoalCategory}
                     onUpdateGoalText={onUpdateGoalText}
+                    onAddGoalTask={onAddGoalTask}
                     compact
                     instancePrefix="yearly-preview"
                   />

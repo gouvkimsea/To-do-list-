@@ -42,6 +42,7 @@ export const OneClickPage: React.FC<SharedDashboardPageProps> = ({
   onCycleGoalStatus,
   onCycleGoalCategory,
   onUpdateGoalText,
+  onAddGoalTask,
 }) => {
   const [demoChecked, setDemoChecked] = useState<boolean>(true);
   const [demoPriority, setDemoPriority] = useState<Priority>('High');
@@ -91,6 +92,7 @@ export const OneClickPage: React.FC<SharedDashboardPageProps> = ({
             onCycleGoalStatus={onCycleGoalStatus}
             onCycleGoalCategory={onCycleGoalCategory}
             onUpdateGoalText={onUpdateGoalText}
+            onAddGoalTask={onAddGoalTask}
             instancePrefix="oneclick"
           />
 

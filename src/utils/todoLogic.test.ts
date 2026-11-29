@@ -18,8 +18,10 @@ import {
   createInitialDetailedTasks,
   createInitialMonthlyGoals,
   createInitialYearlyGoals,
+  addGoalTask,
   clearWeekTasks,
   formatWeekRangeFromDate,
+  formatMonthYearFromDate,
   filterDayColumnsByKeyword,
   filterDetailedTasksByKeyword,
   countMatchingTasks,
@@ -2046,6 +2048,29 @@ test('sortWeekTasksByPriority places pending High->Med->Low tasks before complet
     '',
   ]);
   assert.equal(sorted[0].tasks.length, 6);
+});
+
+test('formatMonthYearFromDate and addGoalTask format dynamic headers and support inline #tag and !priority syntax', () => {
+  assert.deepEqual(formatMonthYearFromDate('2026-11-29'), {
+    monthLabel: 'November 2026',
+    yearLabel: '2026',
+  });
+  assert.deepEqual(formatMonthYearFromDate('invalid-date'), {
+    monthLabel: 'June 2026',
+    yearLabel: '2026',
+  });
+
+  const initial = createInitialMonthlyGoals();
+  const emptyAttempt = addGoalTask(initial, '   ');
+  assert.equal(emptyAttempt.addedTask, null);
+  assert.equal(emptyAttempt.goals.length, initial.length);
+
+  const added = addGoalTask(initial, 'Ship v2 release #work !high', { prefix: 'm' });
+  assert.ok(added.addedTask, 'Should return added goal');
+  assert.equal(added.addedTask?.text, 'Ship v2 release');
+  assert.equal(added.addedTask?.category, 'Work');
+  assert.equal(added.addedTask?.priority, 'High');
+  assert.equal(added.goals.length, initial.length + 1);
 });
 
 

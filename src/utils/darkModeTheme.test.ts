@@ -325,5 +325,20 @@ test('index.css defines print stylesheet and DownloadModal/InteractiveDashboard 
   );
 });
 
+test('InteractiveDashboard supports dynamic Month/Year headings and Goal Quick-Add bar', () => {
+  const dashboardContent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/InteractiveDashboard.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    dashboardContent.includes('formatMonthYearFromDate(selectedDate)'),
+    'InteractiveDashboard must derive Month/Year headings dynamically from selectedDate'
+  );
+  assert.ok(
+    dashboardContent.includes('goal-quick-add-input'),
+    'InteractiveDashboard must render Quick-Add goal input in Month and Year views'
+  );
+});
+
 
 

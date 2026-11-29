@@ -63,6 +63,11 @@ export interface SharedDashboardPageProps {
   onCycleGoalStatus: (mode: 'month' | 'year', taskId: string) => void;
   onCycleGoalCategory: (mode: 'month' | 'year', taskId: string) => void;
   onUpdateGoalText: (mode: 'month' | 'year', taskId: string, text: string) => void;
+  onAddGoalTask?: (
+    mode: 'month' | 'year',
+    rawText: string,
+    options?: { category?: TaskCategory; priority?: Priority }
+  ) => void;
   onExportCsv: () => void;
   onExportJsonBackup?: () => void;
   onImportJsonBackup?: (rawJson: string) => boolean;
